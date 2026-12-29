@@ -9,7 +9,7 @@ async function stelleAuf(page: Page) {
 }
 
 test('Zwei Handys spielen eine ganze Partie', async ({ browser }) => {
-  test.setTimeout(120_000)
+  test.setTimeout(90_000)
   const neuesHandy = async () => {
     const kontext = await browser.newContext({ locale: 'de-CH' })
     return kontext.newPage()
@@ -36,13 +36,28 @@ test('Zwei Handys spielen eine ganze Partie', async ({ browser }) => {
   await dritte.getByRole('button', { name: 'Mitspielen' }).click()
   await expect(dritte.getByText(/schon zwei Personen/)).toBeVisible()
 
-  await stelleAuf(beat)
+  // Der Test liest Beats Aufstellung ab, damit die Partie kurz bleibt und Anna sicher gewinnt.
+  await beat.getByRole('button', { name: 'Zufällig aufstellen' }).click()
+  const orte = async (zustand: string) => {
+    const namen = await beat
+      .getByRole('button', { name: new RegExp(`^[A-J][0-9]+, ${zustand}$`) })
+      .evaluateAll((felder) => felder.map((feld) => feld.getAttribute('aria-label') ?? ''))
+    return namen.map((name) => name.split(',')[0] as string)
+  }
+  const schiffe = await orte('Schiff')
+  const wasser = await orte('frei')
+  expect(schiffe).toHaveLength(17)
+  await beat.getByRole('button', { name: 'Bereit' }).click()
   await Promise.race([amZug(anna).waitFor(), amZug(beat).waitFor()])
 
-  // Beide schiessen der Reihe nach alle Felder ab, bis jemand gewinnt.
-  const naechstes = new Map([
-    [anna, 0],
-    [beat, 0],
+  // Anna schiesst zuerst einmal daneben, danach trifft sie. Beat schiesst der Reihe nach.
+  const alle = Array.from(
+    { length: 100 },
+    (_, i) => `${String.fromCharCode(65 + (i % 10))}${Math.floor(i / 10) + 1}`,
+  )
+  const plan = new Map([
+    [anna, [wasser[0] as string, ...schiffe]],
+    [beat, alle],
   ])
   const fertig = (page: Page) => page.getByText(/^(Gewonnen!|Verloren)$/)
   let neuGeladen = false
@@ -52,21 +67,20 @@ test('Zwei Handys spielen eine ganze Partie', async ({ browser }) => {
       await anna.waitForTimeout(20)
       continue
     }
-    const nr = naechstes.get(page) as number
-    naechstes.set(page, nr + 1)
-    const ort = `${String.fromCharCode(65 + (nr % 10))}${Math.floor(nr / 10) + 1}`
+    const ort = plan.get(page)?.shift() as string
     await page.getByRole('button', { name: `${ort}, frei`, exact: true }).click()
     await expect(
       page.getByRole('button', { name: new RegExp(`^${ort}, (daneben|Treffer|versenkt)$`) }),
     ).toBeVisible()
-    if (nr === 5 && !neuGeladen) {
+    if (page === beat && !neuGeladen) {
       neuGeladen = true
       await beat.reload()
       await expect(beat.getByRole('heading', { name: 'Gegnerisches Meer' })).toBeVisible()
     }
   }
+  expect(neuGeladen).toBe(true)
   await expect(fertig(beat)).toBeVisible()
-  const ergebnisse = [await fertig(anna).innerText(), await fertig(beat).innerText()]
-  expect(ergebnisse.sort()).toEqual(['Gewonnen!', 'Verloren'])
+  await expect(anna.getByText('Gewonnen!')).toBeVisible()
+  await expect(beat.getByText('Verloren')).toBeVisible()
   await pruefeBarrierefreiheit(anna)
 })
