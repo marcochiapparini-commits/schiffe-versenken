@@ -4,7 +4,15 @@ import globals from 'globals'
 import tseslint from 'typescript-eslint'
 
 export default tseslint.config(
-  { ignores: ['dist', 'playwright-report', 'test-results', 'src/services/database.types.ts'] },
+  {
+    ignores: [
+      'dist',
+      'dist-online',
+      'playwright-report',
+      'test-results',
+      'src/services/database.types.ts',
+    ],
+  },
   js.configs.recommended,
   tseslint.configs.strict,
   { languageOptions: { globals: { ...globals.browser, ...globals.node } } },

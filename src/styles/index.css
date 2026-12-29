@@ -14,8 +14,18 @@
   /* #16A34A aus dem Masterplan erreicht auf Weiss nur 3.3:1, als Textfarbe zu wenig für WCAG AA. */
   --color-erfolg: #15803d;
   --color-fehler: #b91c1c;
+  /* Spielfeld: gleich in hell und dunkel, weil darunter das Meerbild liegt. */
+  --color-meer: #0b2a4a;
+  --color-gitter: rgb(255 255 255 / 0.3);
   --radius-karte: 1rem;
   --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --animate-einschlag: einschlag 0.45s ease-out;
+  @keyframes einschlag {
+    from {
+      transform: scale(2.6);
+      opacity: 0;
+    }
+  }
 }
 
 @media (prefers-color-scheme: dark) {

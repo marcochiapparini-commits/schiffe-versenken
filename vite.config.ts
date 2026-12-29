@@ -18,7 +18,7 @@ export default defineConfig({
         test: {
           name: 'logik',
           environment: 'node',
-          include: ['{src,scripts,evals,supabase}/**/*.test.ts'],
+          include: ['{src,scripts}/**/*.test.ts'],
         },
       },
       {

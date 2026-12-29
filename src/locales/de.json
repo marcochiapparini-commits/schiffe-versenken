@@ -1,18 +1,24 @@
 {
   "app": {
     "name": "Schiffe versenken",
-    "zumInhalt": "Zum Inhalt springen"
+    "zumInhalt": "Zum Inhalt springen",
+    "sprache": "Sprache"
   },
   "nav": {
     "haupt": "Hauptnavigation",
     "start": "Start",
-    "notizen": "Notizen",
-    "konto": "Konto"
+    "computer": "Gegen Computer"
   },
   "start": {
-    "titel": "Bereit für deine App",
-    "text": "Dieses Grundgerüst läuft. Die Notizen zeigen als Beispiel, wie eine Funktion aufgebaut ist.",
-    "los": "Beispiel ansehen"
+    "titel": "Schiffe versenken",
+    "text": "Spielt zu zweit auf zwei Handys oder allein gegen den Computer. Ohne Konto.",
+    "zuZweit": "Zu zweit",
+    "erstellen": "Neues Spiel erstellen",
+    "weiter": "Weiterspielen",
+    "ersetzenFrage": "Du hast noch ein offenes Spiel zu zweit. Trotzdem ein neues beginnen?",
+    "code": "Code der anderen Person",
+    "mitCode": "Mitspielen",
+    "computer": "Spiel starten"
   },
   "zustand": {
     "laden": "Wird geladen …",
@@ -20,40 +26,7 @@
     "nochmals": "Nochmals versuchen",
     "nichtGefunden": "Diese Seite gibt es nicht.",
     "zurStartseite": "Zur Startseite",
-    "offline": "Du bist offline. Änderungen werden erst mit Verbindung gespeichert."
-  },
-  "notizen": {
-    "titel": "Notizen",
-    "neu": "Neue Notiz",
-    "feldTitel": "Titel",
-    "feldText": "Text",
-    "speichern": "Speichern",
-    "loeschen": "«{{titel}}» löschen",
-    "loeschenFrage": "Notiz «{{titel}}» wirklich löschen?",
-    "leer": "Noch keine Notizen. Schreib oben deine erste.",
-    "anmelden": "Melde dich an, um Notizen zu speichern.",
-    "zurAnmeldung": "Zur Anmeldung",
-    "titelVorschlagen": "Titel vorschlagen (KI)",
-    "ki": {
-      "einwilligung": "Erlaube zuerst unter «Konto», dass deine Texte an den KI-Dienst gehen.",
-      "limit": "Das KI-Kontingent ist zurzeit aufgebraucht. Versuch es morgen nochmals.",
-      "abgelehnt": "Zu diesem Text gibt es keinen Vorschlag.",
-      "unbekannt": "Der Vorschlag hat nicht geklappt. Versuch es später nochmals."
-    }
-  },
-  "konto": {
-    "titel": "Konto",
-    "ohneBackend": "Es ist kein Backend eingerichtet. Deine Daten bleiben in diesem Browser.",
-    "email": "E-Mail",
-    "linkSenden": "Anmeldelink senden",
-    "linkGesendet": "Schau in dein Postfach. Der Link meldet dich an.",
-    "angemeldetAls": "Angemeldet als {{email}}",
-    "abmelden": "Abmelden",
-    "loeschen": "Konto und alle Daten löschen",
-    "loeschenFrage": "Konto und alle Daten endgültig löschen? Das lässt sich nicht rückgängig machen.",
-    "sprache": "Sprache",
-    "ki": "KI-Funktionen erlauben",
-    "kiHinweis": "Für Vorschläge geht der Text der Notiz an Anthropic (USA). Du kannst das jederzeit ausschalten."
+    "offline": "Du bist offline. Gegen den Computer kannst du weiterspielen."
   },
   "einwilligung": {
     "titel": "Fehlerberichte erlauben?",
@@ -64,6 +37,83 @@
   },
   "datenschutz": {
     "titel": "Datenschutz",
-    "platzhalter": "Platzhalter: Vor der Veröffentlichung durch die geprüfte Datenschutzerklärung ersetzen."
+    "partie": "Für ein Spiel zu zweit speichern wir Spielcode, Aufstellung und Züge auf einem Server von Supabase in Zürich. Wir fragen weder Namen noch E-Mail ab. Nach 24 Stunden ist das Spiel nicht mehr abrufbar, beim nächsten neu erstellten Spiel wird es endgültig gelöscht.",
+    "geraet": "Auf deinem Gerät speichert der Browser die Sprache, die Toneinstellung und den Zugang zu deinem laufenden Spiel. Spiele gegen den Computer bleiben ganz auf deinem Gerät.",
+    "dienste": "Die App wird von Netlify ausgeliefert. Netlify und Supabase verarbeiten dabei technisch nötige Angaben wie die IP-Adresse.",
+    "entwurf": "Entwurf: Dieser Text ist noch nicht rechtlich geprüft."
+  },
+  "computer": {
+    "titel": "Gegen den Computer"
+  },
+  "online": {
+    "titel": "Zu zweit",
+    "ohneBackend": "Das Spiel zu zweit ist hier nicht eingerichtet. Gegen den Computer geht es trotzdem.",
+    "eingeladen": "Du bist zum Spiel {{code}} eingeladen.",
+    "beitreten": "Mitspielen",
+    "einladung": "Schick den Link oder diesen Code an die andere Person:",
+    "teilen": "Link teilen",
+    "kopiert": "Link kopiert.",
+    "fehler": {
+      "nicht_gefunden": "Dieses Spiel gibt es nicht mehr. Spiele werden nach 24 Stunden gelöscht.",
+      "voll": "In diesem Spiel sind schon zwei Personen.",
+      "ausgelastet": "Gerade laufen zu viele Spiele. Versuch es später nochmals.",
+      "ungueltig": "Das hat nicht geklappt. Versuch es nochmals.",
+      "nicht_erlaubt": "Das geht im Moment nicht.",
+      "unbekannt": "Keine Verbindung zum Server. Versuch es nochmals."
+    }
+  },
+  "aufstellung": {
+    "titel": "Stell deine Schiffe auf",
+    "hilfe": "Schiff wählen, dann aufs Meer tippen. Schiffe dürfen sich nicht berühren, auch nicht über Eck.",
+    "steht": "steht",
+    "passtNicht": "Hier passt das Schiff nicht.",
+    "senkrecht": "Senkrecht drehen",
+    "waagrecht": "Waagrecht drehen",
+    "zufall": "Zufällig aufstellen",
+    "bereit": "Bereit"
+  },
+  "schiff": {
+    "traeger": "Flugzeugträger",
+    "schlacht": "Schlachtschiff",
+    "fregatte": "Fregatte",
+    "uboot": "U-Boot",
+    "patrouille": "Patrouillenboot"
+  },
+  "spiel": {
+    "feld": "{{ort}}, {{zustand}}",
+    "zustand": {
+      "frei": "frei",
+      "schiff": "Schiff",
+      "daneben": "daneben",
+      "treffer": "Treffer",
+      "versenkt": "versenkt"
+    },
+    "gegnerFeld": "Gegnerisches Meer",
+    "eigenesFeld": "Dein Meer",
+    "eigenesFeldStand": "Dein Meer, noch {{uebrig}} von 5 Schiffen",
+    "ichAmZug": "Du bist am Zug",
+    "gegnerAmZug": "Der Gegner ist am Zug",
+    "gewonnen": "Gewonnen!",
+    "verloren": "Verloren",
+    "ereignis": {
+      "ich": {
+        "daneben": "{{ort}}: daneben",
+        "treffer": "{{ort}}: Treffer! Du darfst nochmals.",
+        "versenkt": "{{ort}}: versenkt!"
+      },
+      "gegner": {
+        "daneben": "Der Gegner schiesst auf {{ort}}: daneben",
+        "treffer": "Der Gegner trifft auf {{ort}}",
+        "versenkt": "Der Gegner versenkt dein Schiff auf {{ort}}"
+      }
+    },
+    "warteAufBeitritt": "Deine Schiffe stehen. Warte, bis die andere Person beitritt.",
+    "warteAufAufstellung": "Deine Schiffe stehen. Die andere Person stellt noch auf.",
+    "tonAn": "Ton an",
+    "tonAus": "Ton aus",
+    "zugFehler": "Das hat nicht geklappt. Prüfe die Verbindung und versuch es nochmals.",
+    "neu": "Neues Spiel",
+    "verlassen": "Spiel beenden",
+    "verlassenFrage": "Dieses Spiel wirklich beenden? Du kannst danach nicht weiterspielen."
   }
 }

@@ -21,15 +21,15 @@ Fairness: Der Server prüft Aufstellung und Schüsse. Die Lage der gegnerischen 
 
 Konten, Namen, Chat, Rangliste, Statistik, Zufallsgegner, Musik, verschiedene Schwierigkeitsgrade, Zahlungen.
 
-Ausnahme zur Stufe: Multiplayer löst sonst Stufe L aus. Hier bleibt es bei S, weil nur zwei Personen mit Spielcode spielen und keine Angaben zur Person erfasst werden. Technisch erhält jedes Handy eine anonyme Kennung. Sobald etwas aus der Liste «nicht dabei» dazukommen soll, zuerst neu einstufen.
+Ausnahme zur Stufe: Multiplayer löst sonst Stufe L aus. Hier bleibt es bei S, weil nur zwei Personen mit Spielcode spielen und keine Angaben zur Person erfasst werden. Statt eines Kontos hat jedes Handy ein zufälliges, geheimes Token je Spiel. Sobald etwas aus der Liste «nicht dabei» dazukommen soll, zuerst neu einstufen.
 
 ## Dienste und Kostenlimit
 
-- **Supabase:** Spielstand und Übertragung zwischen den Handys. Partien werden nach 24 Stunden gelöscht.
+- **Supabase:** Spielstand und Übertragung zwischen den Handys. Partien sind nach 24 Stunden nicht mehr abrufbar und werden beim nächsten neu erstellten Spiel gelöscht.
 - **Netlify:** Veröffentlichung.
 - **ElevenLabs:** einmalige Erzeugung der Bilder und Geräusche. Zur Laufzeit wird der Dienst nicht gebraucht. Vor der Veröffentlichung die Nutzungsrechte nach dem aktiven Abo prüfen.
 
-Kostenlimit pro Monat: wird mit der Freigabe von Phase 4 festgelegt.
+Kostenlimit pro Monat: 10 USD für Supabase, Netlify ohne Zusatzkosten. Einmalig höchstens 4'000 ElevenLabs-Credits.
 
 ## Entscheid nach dem Test
 
