@@ -24,6 +24,8 @@ interface Props {
   /** Ohne diese Funktion ist das Feld ein reines Bild. */
   waehle?: (feld: number) => void
   gesperrt?: boolean
+  /** Rahmen um das Feld, auf dem gerade etwas passiert; das andere wird dunkler. */
+  aktiv?: boolean | undefined
   hervorgehoben?: number | undefined
 }
 
@@ -35,6 +37,7 @@ export function Spielfeld({
   versenkt = [],
   waehle,
   gesperrt = false,
+  aktiv,
   hervorgehoben,
 }: Props) {
   const { t } = useTranslation()
@@ -76,7 +79,7 @@ export function Spielfeld({
         ))}
       </div>
       <div
-        className="relative aspect-square overflow-hidden rounded-lg bg-meer bg-cover select-none"
+        className={`relative aspect-square overflow-hidden rounded-lg bg-meer bg-cover select-none ${aktiv === undefined ? '' : aktiv ? 'ring-4 ring-highlight' : 'brightness-60'}`}
         style={{ backgroundImage: `url(${meerBild})` }}
         {...(waehle ? {} : { role: 'img', 'aria-label': beschriftung })}
       >

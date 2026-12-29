@@ -1,7 +1,7 @@
 import { expect, test, type Page } from '@playwright/test'
 import { pruefeBarrierefreiheit } from '../e2e/barrierefreiheit'
 
-const amZug = (page: Page) => page.getByText('Du bist am Zug')
+const amZug = (page: Page) => page.getByText(/Du bist dran/)
 
 async function stelleAuf(page: Page) {
   await page.getByRole('button', { name: 'Zufällig aufstellen' }).click()
@@ -59,7 +59,7 @@ test('Zwei Handys spielen eine ganze Partie', async ({ browser }) => {
     [anna, [wasser[0] as string, ...schiffe]],
     [beat, alle],
   ])
-  const fertig = (page: Page) => page.getByText(/^(Gewonnen!|Verloren)$/)
+  const fertig = (page: Page) => page.getByText(/(Gewonnen!|Verloren)$/)
   let neuGeladen = false
   while (!(await fertig(anna).isVisible())) {
     const page = (await amZug(anna).isVisible()) ? anna : beat

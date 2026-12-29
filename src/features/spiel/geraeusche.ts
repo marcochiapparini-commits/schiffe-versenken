@@ -12,41 +12,52 @@ const urls: Record<Ausgang, string> = {
 const SCHLUESSEL = 'ton'
 
 let kontext: AudioContext | null = null
-const klaenge = new Map<Ausgang, AudioBuffer>()
+const klaenge = new Map<Ausgang, Promise<AudioBuffer>>()
 
 /** Browser erlauben Ton erst nach einer Berührung. Darum beim ersten Tippen vorbereiten. */
 function bereiteVor() {
   if (!kontext) {
-    kontext = new AudioContext()
-    for (const [name, url] of Object.entries(urls) as [Ausgang, string][])
-      fetch(url)
+    // iPhones unterdrücken Webton bei eingeschaltetem Stummschalter, ausser er gilt als Wiedergabe.
+    const sitzung = (navigator as { audioSession?: { type: string } }).audioSession
+    if (sitzung) sitzung.type = 'playback'
+    const neu = new AudioContext()
+    kontext = neu
+    for (const [name, url] of Object.entries(urls) as [Ausgang, string][]) {
+      const klang = fetch(url)
         .then((antwort) => antwort.arrayBuffer())
-        .then((daten) => kontext?.decodeAudioData(daten))
-        // Ohne Ton bleibt das Spiel voll spielbar, darum kein Fehler für die Spieler.
-        .then((klang) => klang && klaenge.set(name, klang), console.warn)
+        .then((daten) => neu.decodeAudioData(daten))
+      // Ohne Ton bleibt das Spiel voll spielbar, darum kein Fehler für die Spieler.
+      klang.catch(console.warn)
+      klaenge.set(name, klang)
+    }
   }
   // Nach einem Anruf oder im Hintergrund hält das Handy den Ton an.
   if (kontext.state !== 'running') void kontext.resume()
 }
 
+// Safari zählt nicht jedes Ereignis als Berührung, darum mehrere.
+const beruehrungen = ['pointerup', 'touchend', 'click', 'keydown'] as const
 export function aktiviereTon() {
-  window.addEventListener('pointerup', bereiteVor)
-  window.addEventListener('keyup', bereiteVor)
+  for (const art of beruehrungen) window.addEventListener(art, bereiteVor, true)
   return () => {
-    window.removeEventListener('pointerup', bereiteVor)
-    window.removeEventListener('keyup', bereiteVor)
+    for (const art of beruehrungen) window.removeEventListener(art, bereiteVor, true)
   }
 }
 
 const istAn = () => localStorage.getItem(SCHLUESSEL) !== 'aus'
 
 export function spieleGeraeusch(name: Ausgang) {
-  const klang = klaenge.get(name)
-  if (!kontext || !klang || !istAn()) return
-  const quelle = kontext.createBufferSource()
-  quelle.buffer = klang
-  quelle.connect(kontext.destination)
-  quelle.start()
+  const ziel = kontext
+  if (!ziel || !istAn()) return
+  void klaenge.get(name)?.then(
+    (klang) => {
+      const quelle = ziel.createBufferSource()
+      quelle.buffer = klang
+      quelle.connect(ziel.destination)
+      quelle.start()
+    },
+    () => {},
+  )
 }
 
 const zuhoerer = new Set<() => void>()

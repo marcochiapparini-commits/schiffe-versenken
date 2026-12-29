@@ -33,7 +33,7 @@ it('stellt von Hand auf, dreht und weist unmögliche Plätze ab', async () => {
 
   await seite.getByRole('button', { name: 'Zufällig aufstellen' }).click()
   await seite.getByRole('button', { name: 'Bereit' }).click()
-  await expect.element(seite.getByText(/am Zug/)).toBeVisible()
+  await expect.element(seite.getByText(/ist dran|bist dran/)).toBeVisible()
 })
 
 it('zeigt Treffer, Versenkt und den Sieg', async () => {
@@ -45,7 +45,7 @@ it('zeigt Treffer, Versenkt und den Sieg', async () => {
     if (i === 0) await expect.element(seite.getByText(/Treffer! Du darfst nochmals/)).toBeVisible()
     if (i === 4) await expect.element(seite.getByText(/: versenkt!/)).toBeVisible()
   }
-  await expect.element(seite.getByText('Gewonnen!')).toBeVisible()
+  await expect.element(seite.getByText(/Gewonnen!$/)).toBeVisible()
 })
 
 it('lässt nach einem Fehlschuss den Computer ran', async () => {
@@ -53,7 +53,7 @@ it('lässt nach einem Fehlschuss den Computer ran', async () => {
   const leer = Array.from({ length: 100 }, (_, i) => i).find((f) => !belegt.includes(f)) as number
   const seite = await zeige(computerPartie())
   await seite.getByRole('button', { name: `${koordinate(leer)}, frei`, exact: true }).click()
-  await expect.element(seite.getByText('Der Gegner ist am Zug')).toBeVisible()
+  await expect.element(seite.getByText(/der Gegner ist dran/)).toBeVisible()
   await expect.element(seite.getByText(/^Der Gegner (schiesst|trifft)/)).toBeVisible()
 })
 

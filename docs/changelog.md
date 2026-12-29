@@ -6,6 +6,12 @@ Neueste Version zuoberst. Je Version: Neu, Geändert, Behoben, Entfernt. Auch ne
 
 - Phase 4 von Marco freigegeben, Projekt in Phase 8.
 
+### Geändert (Rückmeldung aus dem Handy-Test)
+
+- Beide Meere, Flottenliste und Knöpfe passen ohne Scrollen auf ein Handy.
+- Wer dran ist, steht gross und farbig oben. Das Feld, auf dem gerade geschossen wird, ist umrahmt, das andere dunkler.
+- Geräusche lauter. Auf neueren iPhones sollen sie auch mit Stummschalter hörbar sein. Einschalten spielt eine Hörprobe.
+
 ## 0.2.0 (29.12.2026)
 
 - Projekt aus der App-Vorlage erstellt.
