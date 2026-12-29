@@ -1,0 +1,36 @@
+name: Supabase ausrollen
+
+# Migrationen und Edge Functions, nur auf Knopfdruck und nur vom Hauptbranch.
+# Benötigte Secrets: SUPABASE_ACCESS_TOKEN sowie je Umgebung
+# SUPABASE_DB_PASSWORD_STAGING / _PRODUCTION und SUPABASE_PROJECT_REF_STAGING / _PRODUCTION
+on:
+  workflow_dispatch:
+    inputs:
+      umgebung:
+        type: choice
+        description: Ziel
+        options: [staging, production]
+        default: staging
+
+permissions:
+  contents: read
+
+concurrency: supabase-${{ inputs.umgebung }}
+
+jobs:
+  ausrollen:
+    if: ${{ github.ref == 'refs/heads/main' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+      SUPABASE_DB_PASSWORD: ${{ secrets[format('SUPABASE_DB_PASSWORD_{0}', inputs.umgebung)] }}
+      SUPABASE_PROJECT_REF: ${{ secrets[format('SUPABASE_PROJECT_REF_{0}', inputs.umgebung)] }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version-file: .nvmrc, cache: npm }
+      - run: npm ci
+      - run: npx supabase link --project-ref "$SUPABASE_PROJECT_REF"
+      - run: npx supabase db push
+      - run: npx supabase functions deploy --project-ref "$SUPABASE_PROJECT_REF"

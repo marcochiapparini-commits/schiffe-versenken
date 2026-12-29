@@ -1,0 +1,2 @@
+-- Testdaten für die lokale Datenbank (npm run db:reset). Nie echte Personendaten.
+-- Anmeldung lokal: Link im Postfach unter http://127.0.0.1:54324 öffnen.

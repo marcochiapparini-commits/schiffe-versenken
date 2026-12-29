@@ -1,0 +1,69 @@
+{
+  "app": {
+    "name": "App-Vorlage",
+    "zumInhalt": "Skip to content"
+  },
+  "nav": {
+    "haupt": "Main navigation",
+    "start": "Home",
+    "notizen": "Notes",
+    "konto": "Account"
+  },
+  "start": {
+    "titel": "Ready for your app",
+    "text": "This starter works. The notes show how a feature is structured.",
+    "los": "View the example"
+  },
+  "zustand": {
+    "laden": "Loading …",
+    "fehler": "Something went wrong.",
+    "nochmals": "Try again",
+    "nichtGefunden": "This page does not exist.",
+    "zurStartseite": "Go to home page",
+    "offline": "You are offline. Changes are only saved once you are connected."
+  },
+  "notizen": {
+    "titel": "Notes",
+    "neu": "New note",
+    "feldTitel": "Title",
+    "feldText": "Text",
+    "speichern": "Save",
+    "loeschen": "Delete “{{titel}}”",
+    "loeschenFrage": "Really delete the note “{{titel}}”?",
+    "leer": "No notes yet. Write your first one above.",
+    "anmelden": "Sign in to save notes.",
+    "zurAnmeldung": "Go to sign-in",
+    "titelVorschlagen": "Suggest a title (AI)",
+    "ki": {
+      "einwilligung": "First allow your texts to be sent to the AI service under “Account”.",
+      "limit": "The AI quota is used up for now. Please try again tomorrow.",
+      "abgelehnt": "There is no suggestion for this text.",
+      "unbekannt": "The suggestion did not work. Please try again later."
+    }
+  },
+  "konto": {
+    "titel": "Account",
+    "ohneBackend": "No backend is set up. Your data stays in this browser.",
+    "email": "Email",
+    "linkSenden": "Send sign-in link",
+    "linkGesendet": "Check your inbox. The link signs you in.",
+    "angemeldetAls": "Signed in as {{email}}",
+    "abmelden": "Sign out",
+    "loeschen": "Delete account and all data",
+    "loeschenFrage": "Permanently delete your account and all data? This cannot be undone.",
+    "sprache": "Language",
+    "ki": "Allow AI features",
+    "kiHinweis": "For suggestions, the text of your note is sent to Anthropic (USA). You can turn this off at any time."
+  },
+  "einwilligung": {
+    "titel": "Allow error reports?",
+    "text": "If the app crashes, we send a report to Sentry. Nothing is sent without your consent.",
+    "ja": "Allow",
+    "nein": "Decline",
+    "aendern": "Change consent"
+  },
+  "datenschutz": {
+    "titel": "Privacy",
+    "platzhalter": "Placeholder: replace with the reviewed privacy policy before publishing."
+  }
+}

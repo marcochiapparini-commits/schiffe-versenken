@@ -1,0 +1,14 @@
+node_modules
+dist
+*.tsbuildinfo
+.env
+.env.*
+!.env.example
+!supabase/functions/.env.example
+coverage
+playwright-report
+test-results
+.netlify
+supabase/.temp
+supabase/.branches
+.DS_Store

@@ -1,0 +1,69 @@
+{
+  "app": {
+    "name": "App-Vorlage",
+    "zumInhalt": "Zum Inhalt springen"
+  },
+  "nav": {
+    "haupt": "Hauptnavigation",
+    "start": "Start",
+    "notizen": "Notizen",
+    "konto": "Konto"
+  },
+  "start": {
+    "titel": "Bereit für deine App",
+    "text": "Dieses Grundgerüst läuft. Die Notizen zeigen als Beispiel, wie eine Funktion aufgebaut ist.",
+    "los": "Beispiel ansehen"
+  },
+  "zustand": {
+    "laden": "Wird geladen …",
+    "fehler": "Etwas ist schiefgelaufen.",
+    "nochmals": "Nochmals versuchen",
+    "nichtGefunden": "Diese Seite gibt es nicht.",
+    "zurStartseite": "Zur Startseite",
+    "offline": "Du bist offline. Änderungen werden erst mit Verbindung gespeichert."
+  },
+  "notizen": {
+    "titel": "Notizen",
+    "neu": "Neue Notiz",
+    "feldTitel": "Titel",
+    "feldText": "Text",
+    "speichern": "Speichern",
+    "loeschen": "«{{titel}}» löschen",
+    "loeschenFrage": "Notiz «{{titel}}» wirklich löschen?",
+    "leer": "Noch keine Notizen. Schreib oben deine erste.",
+    "anmelden": "Melde dich an, um Notizen zu speichern.",
+    "zurAnmeldung": "Zur Anmeldung",
+    "titelVorschlagen": "Titel vorschlagen (KI)",
+    "ki": {
+      "einwilligung": "Erlaube zuerst unter «Konto», dass deine Texte an den KI-Dienst gehen.",
+      "limit": "Das KI-Kontingent ist zurzeit aufgebraucht. Versuch es morgen nochmals.",
+      "abgelehnt": "Zu diesem Text gibt es keinen Vorschlag.",
+      "unbekannt": "Der Vorschlag hat nicht geklappt. Versuch es später nochmals."
+    }
+  },
+  "konto": {
+    "titel": "Konto",
+    "ohneBackend": "Es ist kein Backend eingerichtet. Deine Daten bleiben in diesem Browser.",
+    "email": "E-Mail",
+    "linkSenden": "Anmeldelink senden",
+    "linkGesendet": "Schau in dein Postfach. Der Link meldet dich an.",
+    "angemeldetAls": "Angemeldet als {{email}}",
+    "abmelden": "Abmelden",
+    "loeschen": "Konto und alle Daten löschen",
+    "loeschenFrage": "Konto und alle Daten endgültig löschen? Das lässt sich nicht rückgängig machen.",
+    "sprache": "Sprache",
+    "ki": "KI-Funktionen erlauben",
+    "kiHinweis": "Für Vorschläge geht der Text der Notiz an Anthropic (USA). Du kannst das jederzeit ausschalten."
+  },
+  "einwilligung": {
+    "titel": "Fehlerberichte erlauben?",
+    "text": "Wenn die App abstürzt, senden wir einen Bericht an Sentry. Ohne deine Zustimmung passiert nichts.",
+    "ja": "Erlauben",
+    "nein": "Ablehnen",
+    "aendern": "Einwilligung ändern"
+  },
+  "datenschutz": {
+    "titel": "Datenschutz",
+    "platzhalter": "Platzhalter: Vor der Veröffentlichung durch die geprüfte Datenschutzerklärung ersetzen."
+  }
+}

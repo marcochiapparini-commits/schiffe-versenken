@@ -1,0 +1,47 @@
+@import 'tailwindcss';
+
+/* Designwerte: einzige Quelle für Farben, Schrift und Rundungen.
+   Komponenten verwenden nur diese Namen (z. B. bg-flaeche), keine festen Farbwerte. */
+@theme {
+  --color-primaer: #14213d;
+  --color-akzent: #2563eb;
+  --color-highlight: #f4b942;
+  --color-grund: #f5f6fa;
+  --color-flaeche: #ffffff;
+  --color-text: #14213d;
+  --color-gedaempft: #5b6478;
+  --color-rand: #d5d9e4;
+  /* #16A34A aus dem Masterplan erreicht auf Weiss nur 3.3:1, als Textfarbe zu wenig für WCAG AA. */
+  --color-erfolg: #15803d;
+  --color-fehler: #b91c1c;
+  --radius-karte: 1rem;
+  --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-akzent: #93b4ff;
+    --color-grund: #0b1220;
+    --color-flaeche: #14213d;
+    --color-text: #f5f6fa;
+    --color-gedaempft: #b3bccf;
+    --color-rand: #33415f;
+    --color-erfolg: #4ade80;
+    --color-fehler: #fca5a5;
+  }
+}
+
+@layer base {
+  body {
+    @apply bg-grund font-sans text-text antialiased;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-akzent;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    * {
+      animation: none !important;
+      transition: none !important;
+    }
+  }
+}
