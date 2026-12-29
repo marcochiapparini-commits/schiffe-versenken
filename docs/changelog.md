@@ -6,6 +6,15 @@ Neueste Version zuoberst. Je Version: Neu, Geändert, Behoben, Entfernt. Auch ne
 
 - Phase 4 von Marco freigegeben, Projekt in Phase 8.
 
+### Neu
+
+- «Revanche» nach einer Partie zu zweit: Wollen beide, beginnt eine neue Runde ohne neuen Link.
+- Migration `20261229180041_revanche`: zwei Spalten und die Funktion `spiel_revanche`. Ausgerollt im Supabase-Projekt «schiffe-versenken».
+
+### Behoben
+
+- Zeilennummern am kleinen Meer stehen wieder auf der Höhe ihrer Felder.
+
 ### Geändert (Rückmeldung aus dem Handy-Test)
 
 - Beide Meere, Flottenliste und Knöpfe passen ohne Scrollen auf ein Handy.

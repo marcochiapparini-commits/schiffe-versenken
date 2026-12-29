@@ -12,6 +12,7 @@ export type Database = {
       spiel_aufstellen: { Args: { p_id: string; p_schiffe: Json; p_token: string }; Returns: Json }
       spiel_beitreten: { Args: { p_code: string; p_token: string }; Returns: Json }
       spiel_erstellen: { Args: { p_token: string }; Returns: Json }
+      spiel_revanche: { Args: { p_id: string; p_token: string }; Returns: Json }
       spiel_schiessen: { Args: { p_feld: number; p_id: string; p_token: string }; Returns: Json }
       spiel_stand: { Args: { p_id: string; p_token: string }; Returns: Json }
     }

@@ -38,6 +38,8 @@ export interface Sicht {
   versenkt: Schiff[]
   /** Erst am Schluss bekannt. */
   gegnerSchiffe: Schiff[] | null
+  /** Wer nochmals will. Nur zu zweit, der Computer ist immer bereit. */
+  revanche?: { ich: boolean; gegner: boolean }
 }
 
 const zeile = (feld: number) => Math.floor(feld / GROESSE)

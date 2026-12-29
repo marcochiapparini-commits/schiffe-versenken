@@ -97,25 +97,33 @@ export function Gefecht({ sicht, ereignis, schiesse, beschaeftigt, knoepfe }: Pr
           />
         </section>
         <div className="flex min-w-0 flex-1 flex-col justify-between gap-1">
-          <section aria-labelledby="ziele">
-            <h2 id="ziele" className="text-sm font-semibold">
-              {t('spiel.ziele')}
-            </h2>
-            <ul className="text-xs leading-tight">
-              {schiffNummern.map((nr) => {
-                const gesunken = sicht.versenkt.some((s) => s.nr === nr)
-                return (
-                  <li key={nr} className="flex items-center gap-1">
-                    <Schiffsbild nr={nr} className="h-2.5 w-8 object-contain" />
-                    <span className={gesunken ? 'text-gedaempft line-through' : ''}>
-                      {t(`schiff.${FLOTTE[nr].art}`)}
-                    </span>
-                    {gesunken && <span className="sr-only">{t('spiel.zustand.versenkt')}</span>}
-                  </li>
-                )
-              })}
-            </ul>
-          </section>
+          {!sicht.revanche || laeuft ? (
+            <section aria-labelledby="ziele">
+              <h2 id="ziele" className="text-sm font-semibold">
+                {t('spiel.ziele')}
+              </h2>
+              <ul className="text-xs leading-tight">
+                {schiffNummern.map((nr) => {
+                  const gesunken = sicht.versenkt.some((s) => s.nr === nr)
+                  return (
+                    <li key={nr} className="flex items-center gap-1">
+                      <Schiffsbild nr={nr} className="h-2.5 w-8 object-contain" />
+                      <span className={gesunken ? 'text-gedaempft line-through' : ''}>
+                        {t(`schiff.${FLOTTE[nr].art}`)}
+                      </span>
+                      {gesunken && <span className="sr-only">{t('spiel.zustand.versenkt')}</span>}
+                    </li>
+                  )
+                })}
+              </ul>
+            </section>
+          ) : (
+            <p role="status" className="font-semibold">
+              {sicht.revanche.ich
+                ? t('revanche.gefragt')
+                : sicht.revanche.gegner && t('revanche.eingeladen')}
+            </p>
+          )}
           {knoepfe}
         </div>
       </div>

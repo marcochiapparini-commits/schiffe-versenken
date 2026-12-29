@@ -1,7 +1,7 @@
 begin;
 create extension if not exists pgtap with schema extensions;
 set search_path = public, extensions;
-select plan(27);
+select plan(36);
 
 select is(
   (select count(*)::int from pg_tables where schemaname in ('public', 'intern') and not rowsecurity),
@@ -77,8 +77,12 @@ select throws_ok($$select public.spiel_schiessen(pg_temp.id(), '00000000-0000-00
 select is(public.spiel_schiessen(pg_temp.id(), '00000000-0000-0000-0000-00000000000a', 99) - 'eigeneSchiffe'
     - 'id' - 'code' - 'version',
   '{"phase":"spielen","ichAmZug":false,"gewonnen":null,"ichBereit":true,"gegnerBereit":true,
-    "gegnerSchuesse":[],"meineSchuesse":[0,99],"meineTreffer":[0],"versenkt":[],"gegnerSchiffe":null}'::jsonb,
+    "gegnerSchuesse":[],"meineSchuesse":[0,99],"meineTreffer":[0],"versenkt":[],"gegnerSchiffe":null,
+    "revanche":{"ich":false,"gegner":false}}'::jsonb,
   'Daneben wechselt den Zug, und die gegnerische Flotte bleibt geheim');
+
+select throws_ok($$select public.spiel_revanche(pg_temp.id(), '00000000-0000-0000-0000-00000000000a')$$,
+  'P0001', 'nicht_erlaubt', 'Keine Revanche mitten in der Partie');
 
 -- B versenkt alles, zuletzt das Zweierschiff auf 80 und 90.
 insert into hilfe select 'zug' || f, public.spiel_schiessen(pg_temp.id(),
@@ -91,7 +95,32 @@ select is(public.spiel_schiessen(pg_temp.id(), '00000000-0000-0000-0000-00000000
 select is(jsonb_array_length(public.spiel_stand(pg_temp.id(), '00000000-0000-0000-0000-00000000000a')
   -> 'gegnerSchiffe'), 5, 'Am Schluss sieht A die ganze Flotte');
 
+-- Revanche
+select throws_ok($$select public.spiel_revanche(pg_temp.id(), gen_random_uuid())$$, 'P0001',
+  'nicht_gefunden', 'Fremde lösen keine Revanche aus');
+insert into hilfe select 'r1', public.spiel_revanche(pg_temp.id(), '00000000-0000-0000-0000-00000000000a');
+select is((select wert ->> 'phase' from hilfe where name = 'r1'), 'fertig', 'Eine Person allein genügt nicht');
+select is(public.spiel_revanche(pg_temp.id(), '00000000-0000-0000-0000-00000000000a') ->> 'phase',
+  'fertig', 'Auch nicht, wenn sie zweimal fragt');
+select is(public.spiel_stand(pg_temp.id(), '00000000-0000-0000-0000-00000000000b') -> 'revanche',
+  '{"ich":false,"gegner":true}'::jsonb, 'B sieht die Anfrage');
 reset role;
+update intern.spiele set erstellt_am = now() - interval '23 hours';
+set local role anon;
+insert into hilfe select 'r2', public.spiel_revanche(pg_temp.id(), '00000000-0000-0000-0000-00000000000b');
+select is((select wert - 'id' - 'code' - 'version' from hilfe where name = 'r2'),
+  '{"phase":"aufstellen","ichAmZug":false,"gewonnen":null,"ichBereit":false,"gegnerBereit":false,
+    "eigeneSchiffe":[],"gegnerSchuesse":[],"meineSchuesse":[],"meineTreffer":[],"versenkt":[],
+    "gegnerSchiffe":null,"revanche":{"ich":false,"gegner":false}}'::jsonb,
+  'Wollen beide, beginnt alles von vorn');
+select ok((select (n.wert ->> 'version')::int > (v.wert ->> 'version')::int from hilfe n, hilfe v
+  where n.name = 'r2' and v.name = 'r1'), 'Die Version zählt weiter');
+select lives_ok($$select public.spiel_aufstellen(pg_temp.id(), '00000000-0000-0000-0000-00000000000a',
+  (select wert from hilfe where name = 'flotte'))$$, 'Neu aufstellen geht');
+reset role;
+select ok((select erstellt_am = now() from intern.spiele where id = pg_temp.id()),
+  'Die 24 Stunden beginnen neu');
+
 update intern.spiele set erstellt_am = now() - interval '25 hours';
 set local role anon;
 select throws_ok($$select public.spiel_stand(pg_temp.id(), '00000000-0000-0000-0000-00000000000a')$$,

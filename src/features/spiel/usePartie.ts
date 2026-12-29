@@ -20,6 +20,8 @@ export function usePartie(partie: Partie) {
     letzte.current = neu
     setSicht(neu)
     setLadefehler(null)
+    // Neue Runde nach einer Revanche: Der letzte Schuss gehört zur alten.
+    if (!neu.ichBereit) setEreignis(null)
     const passiert = alt && ereignisZwischen(alt, neu)
     if (passiert) {
       setEreignis(passiert)

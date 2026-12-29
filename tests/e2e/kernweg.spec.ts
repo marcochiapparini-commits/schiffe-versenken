@@ -75,6 +75,11 @@ test('Gefecht passt ohne Scrollen auf ein kleines Handy, und der Ton spielt', as
     page.getByRole('button', { name: 'Spiel beenden' }),
   ])
     await expect(teil).toBeInViewport({ ratio: 1 })
+  // Die Zeilennummern enden dort, wo das Meer endet.
+  const kleines = page.getByRole('img', { name: /^Dein Meer/ })
+  const unten = (box: { y: number; height: number } | null) => (box ? box.y + box.height : 0)
+  const nummern = await kleines.locator('xpath=preceding-sibling::div[1]').boundingBox()
+  expect(Math.abs(unten(nummern) - unten(await kleines.boundingBox()))).toBeLessThan(1)
   await page.getByRole('button', { name: 'A1, frei', exact: true }).click()
   await expect(page.locator('html')).toHaveAttribute('data-ton', 'running')
 })

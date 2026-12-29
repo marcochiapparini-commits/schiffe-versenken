@@ -25,7 +25,7 @@ Ausnahme zur Stufe: Multiplayer löst sonst Stufe L aus. Hier bleibt es bei S, w
 
 ## Dienste und Kostenlimit
 
-- **Supabase:** Spielstand und Übertragung zwischen den Handys. Partien sind nach 24 Stunden nicht mehr abrufbar und werden beim nächsten neu erstellten Spiel gelöscht.
+- **Supabase:** Spielstand und Übertragung zwischen den Handys. Partien sind 24 Stunden nach Beginn der letzten Runde nicht mehr abrufbar und werden beim nächsten neu erstellten Spiel gelöscht.
 - **Netlify:** Veröffentlichung.
 - **ElevenLabs:** einmalige Erzeugung der Bilder und Geräusche. Zur Laufzeit wird der Dienst nicht gebraucht. Vor der Veröffentlichung die Nutzungsrechte nach dem aktiven Abo prüfen.
 

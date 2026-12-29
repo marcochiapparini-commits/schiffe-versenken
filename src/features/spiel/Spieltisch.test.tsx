@@ -2,7 +2,7 @@ import { afterEach, expect, it, vi } from 'vitest'
 import { render } from 'vitest-browser-react'
 import { computerPartie } from './computerPartie'
 import { PartieFehler, type Partie } from './partie'
-import { felderVon, koordinate, zufallsflotte, type Schiff } from './regeln'
+import { felderVon, koordinate, zufallsflotte, type Schiff, type Sicht } from './regeln'
 import { Spieltisch } from './Spieltisch'
 
 afterEach(() => vi.restoreAllMocks())
@@ -74,4 +74,33 @@ it('erklärt, wenn es die Partie nicht mehr gibt', async () => {
   const seite = await zeige({ ...computerPartie(), stand })
   await expect.element(seite.getByText(/gibt es nicht mehr/)).toBeVisible()
   await expect.element(seite.getByRole('button', { name: 'Neues Spiel' })).toBeVisible()
+})
+
+it('fragt nach einer Revanche und beginnt erst, wenn beide wollen', async () => {
+  const computer = legeStandAn()
+  localStorage.setItem(
+    'partie-computer',
+    JSON.stringify({
+      ...(JSON.parse(localStorage.getItem('partie-computer') ?? '') as object),
+      meine: computer.flatMap(felderVon),
+    }),
+  )
+  const basis = computerPartie()
+  const fertig = await basis.stand()
+  let melde: (sicht: Sicht) => void = () => {}
+  const seite = await zeige({
+    ...basis,
+    stand: () => Promise.resolve({ ...fertig, revanche: { ich: false, gegner: false } }),
+    revanche: () =>
+      Promise.resolve({ ...fertig, version: 2, revanche: { ich: true, gegner: false } }),
+    beobachte(neu) {
+      melde = neu
+      return () => {}
+    },
+  })
+  await seite.getByRole('button', { name: 'Revanche', exact: true }).click()
+  await expect.element(seite.getByText(/Revanche angefragt/)).toBeVisible()
+  await expect.element(seite.getByText(/Gewonnen!$/)).toBeVisible()
+  melde({ ...fertig, version: 3, phase: 'aufstellen', ichBereit: false, meineSchuesse: [] })
+  await expect.element(seite.getByText('Stell deine Schiffe auf')).toBeVisible()
 })
