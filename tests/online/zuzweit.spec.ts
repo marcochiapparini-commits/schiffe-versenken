@@ -94,4 +94,13 @@ test('Zwei Handys spielen eine ganze Partie', async ({ browser }) => {
   await Promise.race([amZug(anna).waitFor(), amZug(beat).waitFor()])
   await expect(anna.getByText(/versenkt!/)).toBeHidden()
   expect(anna.url()).toContain(code)
+
+  // Hört Beat auf, erfährt es Anna und kann ohne Rückfrage neu beginnen.
+  beat.once('dialog', (frage) => void frage.accept())
+  await beat.getByRole('button', { name: 'Spiel beenden' }).click()
+  await expect(beat).toHaveURL(/\/$/)
+  await expect(anna.getByText('Der Gegner hat aufgehört')).toBeVisible()
+  await pruefeBarrierefreiheit(anna)
+  await anna.getByRole('button', { name: 'Neues Spiel', exact: true }).click()
+  await expect(anna).toHaveURL(/\/$/)
 })

@@ -11,6 +11,9 @@ Neueste Version zuoberst. Je Version: Neu, Geändert, Behoben, Entfernt. Auch ne
 - «Revanche» nach einer Partie zu zweit: Wollen beide, beginnt eine neue Runde ohne neuen Link.
 - Migration `20261229180041_revanche`: zwei Spalten und die Funktion `spiel_revanche`. Ausgerollt im Supabase-Projekt «schiffe-versenken».
 
+- Beendet eine Person das Spiel zu zweit, sieht die andere «Der Gegner hat aufgehört».
+- Migration `20261229180757_verlassen`: zwei Spalten und die Funktion `spiel_verlassen`. Ausgerollt im Supabase-Projekt «schiffe-versenken».
+
 ### Behoben
 
 - Zeilennummern am kleinen Meer stehen wieder auf der Höhe ihrer Felder.

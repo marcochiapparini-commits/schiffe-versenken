@@ -9,7 +9,7 @@ import {
   gespeicherterZugang,
   onlinePartie,
   tritt,
-  vergissOnlinePartie,
+  verlasseOnlinePartie,
   type Zugang,
 } from './onlinePartie'
 import { PartieFehler, type PartieFehlerArt } from './partie'
@@ -43,7 +43,7 @@ function OnlineSpiel({ code }: { code: string }) {
       titel={t('online.titel')}
       kopf={(sicht) => sicht.phase === 'warten' && <Einladung code={code} />}
       verlasse={() => {
-        vergissOnlinePartie()
+        if (zugang) void verlasseOnlinePartie(zugang)
         void navigiere('/')
       }}
     />

@@ -15,6 +15,7 @@ export type Database = {
       spiel_revanche: { Args: { p_id: string; p_token: string }; Returns: Json }
       spiel_schiessen: { Args: { p_feld: number; p_id: string; p_token: string }; Returns: Json }
       spiel_stand: { Args: { p_id: string; p_token: string }; Returns: Json }
+      spiel_verlassen: { Args: { p_id: string; p_token: string }; Returns: undefined }
     }
     Enums: {
       [_ in never]: never

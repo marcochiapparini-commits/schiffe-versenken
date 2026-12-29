@@ -115,7 +115,8 @@
     "neu": "New game",
     "verlassen": "End game",
     "verlassenFrage": "Really end this game? You cannot continue it afterwards.",
-    "ziele": "Left to sink"
+    "ziele": "Left to sink",
+    "gegnerWeg": "Your opponent has left"
   },
   "revanche": {
     "fragen": "Rematch",

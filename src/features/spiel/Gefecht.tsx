@@ -26,19 +26,17 @@ const anzeige = {
   gegnerAmZug: { zeichen: '⏳', klassen: 'border border-rand bg-flaeche text-text' },
   gewonnen: { zeichen: '🏆', klassen: 'bg-highlight text-primaer' },
   verloren: { zeichen: '🌊', klassen: 'border border-rand bg-flaeche text-text' },
+  gegnerWeg: { zeichen: '👋', klassen: 'border border-rand bg-flaeche text-text' },
 }
 
 export function Gefecht({ sicht, ereignis, schiesse, beschaeftigt, knoepfe }: Props) {
   const { t } = useTranslation()
   const versenkteEigene = versenkteVon(sicht.gegnerSchuesse, sicht.eigeneSchiffe)
-  const laeuft = sicht.phase !== 'fertig'
-  const zug = laeuft
-    ? sicht.ichAmZug
-      ? 'ichAmZug'
-      : 'gegnerAmZug'
-    : sicht.gewonnen
-      ? 'gewonnen'
-      : 'verloren'
+  const fertig = sicht.phase === 'fertig'
+  const laeuft = !fertig && !sicht.gegnerWeg
+  const amZug = sicht.ichAmZug ? 'ichAmZug' : 'gegnerAmZug'
+  const ergebnis = sicht.gewonnen ? 'gewonnen' : 'verloren'
+  const zug = fertig ? ergebnis : sicht.gegnerWeg ? 'gegnerWeg' : amZug
 
   return (
     <div className="space-y-2">
@@ -73,7 +71,7 @@ export function Gefecht({ sicht, ereignis, schiesse, beschaeftigt, knoepfe }: Pr
           treffer={sicht.meineTreffer}
           versenkt={sicht.versenkt}
           aktiv={laeuft ? sicht.ichAmZug : undefined}
-          gesperrt={!sicht.ichAmZug || beschaeftigt}
+          gesperrt={!laeuft || !sicht.ichAmZug || beschaeftigt}
           waehle={(feld) => {
             if (!sicht.meineSchuesse.includes(feld)) schiesse(feld)
           }}
@@ -97,7 +95,7 @@ export function Gefecht({ sicht, ereignis, schiesse, beschaeftigt, knoepfe }: Pr
           />
         </section>
         <div className="flex min-w-0 flex-1 flex-col justify-between gap-1">
-          {!sicht.revanche || laeuft ? (
+          {!sicht.revanche || !fertig ? (
             <section aria-labelledby="ziele">
               <h2 id="ziele" className="text-sm font-semibold">
                 {t('spiel.ziele')}
@@ -119,9 +117,11 @@ export function Gefecht({ sicht, ereignis, schiesse, beschaeftigt, knoepfe }: Pr
             </section>
           ) : (
             <p role="status" className="font-semibold">
-              {sicht.revanche.ich
-                ? t('revanche.gefragt')
-                : sicht.revanche.gegner && t('revanche.eingeladen')}
+              {sicht.gegnerWeg
+                ? t('spiel.gegnerWeg')
+                : sicht.revanche.ich
+                  ? t('revanche.gefragt')
+                  : sicht.revanche.gegner && t('revanche.eingeladen')}
             </p>
           )}
           {knoepfe}

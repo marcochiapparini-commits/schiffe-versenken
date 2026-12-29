@@ -115,7 +115,8 @@
     "neu": "Neues Spiel",
     "verlassen": "Spiel beenden",
     "verlassenFrage": "Dieses Spiel wirklich beenden? Du kannst danach nicht weiterspielen.",
-    "ziele": "Noch zu versenken"
+    "ziele": "Noch zu versenken",
+    "gegnerWeg": "Der Gegner hat aufgehört"
   },
   "revanche": {
     "fragen": "Revanche",

@@ -104,3 +104,33 @@ it('fragt nach einer Revanche und beginnt erst, wenn beide wollen', async () => 
   melde({ ...fertig, version: 3, phase: 'aufstellen', ichBereit: false, meineSchuesse: [] })
   await expect.element(seite.getByText('Stell deine Schiffe auf')).toBeVisible()
 })
+
+it('sagt in jeder Phase, wenn der Gegner aufgehört hat', async () => {
+  legeStandAn()
+  const basis = computerPartie()
+  const sicht = await basis.stand()
+  let melde: (sicht: Sicht) => void = () => {}
+  const seite = await zeige({
+    ...basis,
+    beobachte(neu) {
+      melde = neu
+      return () => {}
+    },
+  })
+  const feld = seite.getByRole('button', { name: 'A1, frei' })
+  await expect.element(feld).toBeEnabled()
+  melde({ ...sicht, version: 2, gegnerWeg: true })
+  await expect.element(seite.getByText(/Der Gegner hat aufgehört$/)).toBeVisible()
+  await expect.element(seite.getByText(/Du bist dran/)).not.toBeInTheDocument()
+  await expect.element(seite.getByRole('button', { name: 'Neues Spiel' })).toBeVisible()
+
+  melde({ ...sicht, version: 3, gegnerWeg: true, phase: 'aufstellen', ichBereit: false })
+  await expect.element(seite.getByText('Stell deine Schiffe auf')).not.toBeInTheDocument()
+  await expect.element(seite.getByText(/Der Gegner hat aufgehört$/)).toBeVisible()
+
+  const revanche = { ich: false, gegner: false }
+  melde({ ...sicht, version: 4, gegnerWeg: true, phase: 'fertig', gewonnen: true, revanche })
+  await expect.element(seite.getByText(/Gewonnen!$/)).toBeVisible()
+  await expect.element(seite.getByText(/Der Gegner hat aufgehört$/)).toBeVisible()
+  await expect.element(seite.getByRole('button', { name: 'Revanche' })).not.toBeInTheDocument()
+})
