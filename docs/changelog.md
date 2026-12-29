@@ -4,6 +4,10 @@ Neueste Version zuoberst. Je Version: Neu, Geändert, Behoben, Entfernt. Auch ne
 
 ## Unveröffentlicht
 
+- Phase 4 von Marco freigegeben, Projekt in Phase 8.
+
+## 0.2.0 (29.12.2026)
+
 - Projekt aus der App-Vorlage erstellt.
 - Phase 0: Stufe S mit Ausnahme für Multiplayer zu zweit über Spielcode, Kurzkonzept geschrieben.
 
