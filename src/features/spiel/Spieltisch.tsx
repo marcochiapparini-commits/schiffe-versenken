@@ -42,9 +42,18 @@ export function Spieltisch({ partie, titel, verlasse, kopf }: Props) {
       {t(ton.an ? 'spiel.tonAn' : 'spiel.tonAus')}
     </Button>
   )
+  const revanche = sicht?.phase === 'fertig' && sicht.revanche
+  const revancheKnopf = revanche && !revanche.ich && partie.revanche && (
+    <Button
+      disabled={beschaeftigt}
+      onClick={() => partie.revanche && void fuehreAus(partie.revanche())}
+    >
+      {t(revanche.gegner ? 'revanche.annehmen' : 'revanche.fragen')}
+    </Button>
+  )
   const verlassenKnopf = (
     <Button
-      art={zuEnde ? 'primaer' : 'sekundaer'}
+      art={zuEnde && !revanche ? 'primaer' : 'sekundaer'}
       onClick={() => {
         if (zuEnde || window.confirm(t('spiel.verlassenFrage'))) verlasse()
       }}
@@ -72,6 +81,7 @@ export function Spieltisch({ partie, titel, verlasse, kopf }: Props) {
         schiesse={(feld) => void fuehreAus(partie.schiessen(feld))}
         knoepfe={
           <div className="flex flex-col gap-1">
+            {revancheKnopf}
             {tonKnopf}
             {verlassenKnopf}
           </div>

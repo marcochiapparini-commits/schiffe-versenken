@@ -5,6 +5,8 @@ export interface Partie {
   stand(): Promise<Sicht>
   aufstellen(schiffe: Schiff[]): Promise<Sicht>
   schiessen(feld: number): Promise<Sicht>
+  /** Nochmals gegen dieselbe Person. Die neue Runde beginnt, sobald beide wollen. */
+  revanche?(): Promise<Sicht>
   /** Meldet jeden neuen Stand, bis die zurückgegebene Funktion aufgerufen wird. */
   beobachte(melde: (sicht: Sicht) => void, fehler: (grund: unknown) => void): () => void
 }

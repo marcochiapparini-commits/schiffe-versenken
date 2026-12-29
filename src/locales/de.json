@@ -37,7 +37,7 @@
   },
   "datenschutz": {
     "titel": "Datenschutz",
-    "partie": "Für ein Spiel zu zweit speichern wir Spielcode, Aufstellung und Züge auf einem Server von Supabase in Zürich. Wir fragen weder Namen noch E-Mail ab. Nach 24 Stunden ist das Spiel nicht mehr abrufbar, beim nächsten neu erstellten Spiel wird es endgültig gelöscht.",
+    "partie": "Für ein Spiel zu zweit speichern wir Spielcode, Aufstellung und Züge auf einem Server von Supabase in Zürich. Wir fragen weder Namen noch E-Mail ab. 24 Stunden nach Beginn der letzten Runde ist das Spiel nicht mehr abrufbar, beim nächsten neu erstellten Spiel wird es endgültig gelöscht.",
     "geraet": "Auf deinem Gerät speichert der Browser die Sprache, die Toneinstellung und den Zugang zu deinem laufenden Spiel. Spiele gegen den Computer bleiben ganz auf deinem Gerät.",
     "dienste": "Die App wird von Netlify ausgeliefert. Netlify und Supabase verarbeiten dabei technisch nötige Angaben wie die IP-Adresse.",
     "entwurf": "Entwurf: Dieser Text ist noch nicht rechtlich geprüft."
@@ -116,5 +116,11 @@
     "verlassen": "Spiel beenden",
     "verlassenFrage": "Dieses Spiel wirklich beenden? Du kannst danach nicht weiterspielen.",
     "ziele": "Noch zu versenken"
+  },
+  "revanche": {
+    "fragen": "Revanche",
+    "annehmen": "Annehmen",
+    "gefragt": "Revanche angefragt. Warte auf die andere Person.",
+    "eingeladen": "Die andere Person will eine Revanche!"
   }
 }

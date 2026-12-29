@@ -83,4 +83,15 @@ test('Zwei Handys spielen eine ganze Partie', async ({ browser }) => {
   await expect(anna.getByText('Gewonnen!')).toBeVisible()
   await expect(beat.getByText('Verloren')).toBeVisible()
   await pruefeBarrierefreiheit(anna)
+
+  // Revanche: Erst wenn beide wollen, geht es ohne neuen Link von vorn los.
+  await beat.getByRole('button', { name: 'Revanche', exact: true }).click()
+  await expect(beat.getByText(/Revanche angefragt/)).toBeVisible()
+  await expect(anna.getByText('Die andere Person will eine Revanche!')).toBeVisible()
+  await pruefeBarrierefreiheit(anna)
+  await anna.getByRole('button', { name: 'Annehmen' }).click()
+  await Promise.all([stelleAuf(anna), stelleAuf(beat)])
+  await Promise.race([amZug(anna).waitFor(), amZug(beat).waitFor()])
+  await expect(anna.getByText(/versenkt!/)).toBeHidden()
+  expect(anna.url()).toContain(code)
 })

@@ -58,6 +58,7 @@ export function onlinePartie({ id, token }: Zugang): Partie {
         backend().rpc('spiel_aufstellen', { ...zugriff, p_schiffe: schiffe as unknown as Json }),
       ),
     schiessen: (feld) => rufe(backend().rpc('spiel_schiessen', { ...zugriff, p_feld: feld })),
+    revanche: () => rufe(backend().rpc('spiel_revanche', zugriff)),
     beobachte(melde, fehler) {
       let aktiv = true
       const hole = () => {

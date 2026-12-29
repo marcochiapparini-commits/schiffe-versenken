@@ -37,7 +37,7 @@
   },
   "datenschutz": {
     "titel": "Privacy",
-    "partie": "For a two-player game we store the game code, ship placement and moves on a Supabase server in Zurich. We ask for neither name nor email. After 24 hours the game can no longer be opened, and it is permanently deleted when the next new game is created.",
+    "partie": "For a two-player game we store the game code, ship placement and moves on a Supabase server in Zurich. We ask for neither name nor email. 24 hours after the last round started the game can no longer be opened, and it is permanently deleted when the next new game is created.",
     "geraet": "On your device, the browser stores the language, the sound setting and the access to your current game. Games against the computer stay entirely on your device.",
     "dienste": "The app is delivered by Netlify. Netlify and Supabase process technically necessary data such as the IP address.",
     "entwurf": "Draft: this text has not been legally reviewed yet."
@@ -116,5 +116,11 @@
     "verlassen": "End game",
     "verlassenFrage": "Really end this game? You cannot continue it afterwards.",
     "ziele": "Left to sink"
+  },
+  "revanche": {
+    "fragen": "Rematch",
+    "annehmen": "Accept",
+    "gefragt": "Rematch requested. Waiting for the other person.",
+    "eingeladen": "The other person wants a rematch!"
   }
 }

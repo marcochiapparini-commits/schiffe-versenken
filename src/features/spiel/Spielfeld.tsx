@@ -73,7 +73,7 @@ export function Spielfeld({
           <span key={i}>{String.fromCharCode(65 + i)}</span>
         ))}
       </div>
-      <div aria-hidden className="grid grid-rows-10 items-center">
+      <div aria-hidden className="grid grid-rows-10 items-center leading-none">
         {reihe.map((i) => (
           <span key={i}>{i + 1}</span>
         ))}
