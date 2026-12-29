@@ -1,4 +1,4 @@
-import { FELDER, felderVon, imFeld, schiffNummern, umgebung, type Schiff } from './regeln'
+import { FELDER, felderVon, GROESSE, imFeld, schiffNummern, umgebung, type Schiff } from './regeln'
 
 /**
  * Wählt den nächsten Schuss des Computers. Er kennt nur, was auch ein Mensch wüsste:
@@ -31,7 +31,12 @@ export function naechsterSchuss(
         if (!imFeld(schiff)) continue
         const felder = felderVon(schiff)
         if (felder.some((f) => leer.has(f)) || !offen.every((f) => felder.includes(f))) continue
-        for (const f of felder) if (!beschossen.has(f)) gewicht.set(f, (gewicht.get(f) ?? 0) + 1)
+        // Beim Verfolgen kein Feld überspringen: Dahinter könnte schon das nächste Schiff liegen.
+        const schritt = senkrecht ? GROESSE : 1
+        const nahe = (f: number) => offen.some((o) => Math.abs(o - f) === schritt)
+        for (const f of felder)
+          if (!beschossen.has(f) && (offen.length === 0 || nahe(f)))
+            gewicht.set(f, (gewicht.get(f) ?? 0) + 1)
       }
   }
 
