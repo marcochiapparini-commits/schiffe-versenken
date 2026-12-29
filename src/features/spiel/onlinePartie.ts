@@ -1,5 +1,6 @@
 import type { Json } from '@/services/database.types'
 import { backend } from '@/services/supabase'
+import { meldeFehler } from '@/services/ueberwachung'
 import { alsPartieFehler, PartieFehler, type Partie } from './partie'
 import type { Sicht } from './regeln'
 
@@ -20,7 +21,13 @@ export function gespeicherterZugang(): Zugang | null {
     return null
   }
 }
-export const vergissOnlinePartie = () => localStorage.removeItem(SCHLUESSEL)
+
+/** Beendet die Partie hier sofort und sagt es der anderen Person, soweit die Verbindung reicht. */
+export async function verlasseOnlinePartie({ id, token }: Zugang) {
+  localStorage.removeItem(SCHLUESSEL)
+  const { error } = await backend().rpc('spiel_verlassen', { p_id: id, p_token: token })
+  if (error && !(alsPartieFehler(error) instanceof PartieFehler)) meldeFehler(error)
+}
 
 async function rufe(
   anfrage: PromiseLike<{ data: Json | null; error: { message: string } | null }>,

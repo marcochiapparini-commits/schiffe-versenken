@@ -1,7 +1,7 @@
 begin;
 create extension if not exists pgtap with schema extensions;
 set search_path = public, extensions;
-select plan(36);
+select plan(44);
 
 select is(
   (select count(*)::int from pg_tables where schemaname in ('public', 'intern') and not rowsecurity),
@@ -78,7 +78,7 @@ select is(public.spiel_schiessen(pg_temp.id(), '00000000-0000-0000-0000-00000000
     - 'id' - 'code' - 'version',
   '{"phase":"spielen","ichAmZug":false,"gewonnen":null,"ichBereit":true,"gegnerBereit":true,
     "gegnerSchuesse":[],"meineSchuesse":[0,99],"meineTreffer":[0],"versenkt":[],"gegnerSchiffe":null,
-    "revanche":{"ich":false,"gegner":false}}'::jsonb,
+    "gegnerWeg":false,"revanche":{"ich":false,"gegner":false}}'::jsonb,
   'Daneben wechselt den Zug, und die gegnerische Flotte bleibt geheim');
 
 select throws_ok($$select public.spiel_revanche(pg_temp.id(), '00000000-0000-0000-0000-00000000000a')$$,
@@ -111,7 +111,7 @@ insert into hilfe select 'r2', public.spiel_revanche(pg_temp.id(), '00000000-000
 select is((select wert - 'id' - 'code' - 'version' from hilfe where name = 'r2'),
   '{"phase":"aufstellen","ichAmZug":false,"gewonnen":null,"ichBereit":false,"gegnerBereit":false,
     "eigeneSchiffe":[],"gegnerSchuesse":[],"meineSchuesse":[],"meineTreffer":[],"versenkt":[],
-    "gegnerSchiffe":null,"revanche":{"ich":false,"gegner":false}}'::jsonb,
+    "gegnerSchiffe":null,"gegnerWeg":false,"revanche":{"ich":false,"gegner":false}}'::jsonb,
   'Wollen beide, beginnt alles von vorn');
 select ok((select (n.wert ->> 'version')::int > (v.wert ->> 'version')::int from hilfe n, hilfe v
   where n.name = 'r2' and v.name = 'r1'), 'Die Version zählt weiter');
@@ -125,6 +125,28 @@ update intern.spiele set erstellt_am = now() - interval '25 hours';
 set local role anon;
 select throws_ok($$select public.spiel_stand(pg_temp.id(), '00000000-0000-0000-0000-00000000000a')$$,
   'P0001', 'nicht_gefunden', 'Nach 24 Stunden ist die Partie weg');
+
+-- Verlassen
+reset role;
+update intern.spiele set erstellt_am = now();
+set local role anon;
+select throws_ok($$select public.spiel_verlassen(pg_temp.id(), gen_random_uuid())$$, 'P0001',
+  'nicht_gefunden', 'Fremde beenden kein Spiel');
+select lives_ok($$select public.spiel_verlassen(pg_temp.id(), '00000000-0000-0000-0000-00000000000a')$$,
+  'A hört auf');
+select is(public.spiel_stand(pg_temp.id(), '00000000-0000-0000-0000-00000000000b') ->> 'gegnerWeg',
+  'true', 'B erfährt es');
+select is(public.spiel_stand(pg_temp.id(), '00000000-0000-0000-0000-00000000000a') ->> 'gegnerWeg',
+  'false', 'Für A ist B noch da');
+select lives_ok($$select public.spiel_verlassen(pg_temp.id(), '00000000-0000-0000-0000-00000000000b')$$,
+  'B hört auch auf');
+select throws_ok($$select public.spiel_stand(pg_temp.id(), '00000000-0000-0000-0000-00000000000b')$$,
+  'P0001', 'nicht_gefunden', 'Sind beide weg, ist die Partie gelöscht');
+insert into hilfe select 'allein', public.spiel_erstellen('00000000-0000-0000-0000-00000000000c');
+select lives_ok($$select public.spiel_verlassen((select (wert ->> 'id')::uuid from hilfe where name = 'allein'),
+  '00000000-0000-0000-0000-00000000000c')$$, 'Aufhören, bevor jemand beitritt');
+select throws_ok($$select public.spiel_beitreten((select wert ->> 'code' from hilfe where name = 'allein'),
+  gen_random_uuid())$$, 'P0001', 'nicht_gefunden', 'Danach führt der Code ins Leere');
 
 select * from finish();
 rollback;

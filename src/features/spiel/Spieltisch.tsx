@@ -26,7 +26,7 @@ export function Spieltisch({ partie, titel, verlasse, kopf }: Props) {
     usePartie(partie)
 
   const weg = ladefehler instanceof PartieFehler
-  const zuEnde = weg || sicht?.phase === 'fertig'
+  const zuEnde = weg || sicht?.phase === 'fertig' || sicht?.gegnerWeg
   const imGefecht = !weg && sicht?.ichBereit && ['spielen', 'fertig'].includes(sicht.phase)
 
   const tonKnopf = (
@@ -42,7 +42,7 @@ export function Spieltisch({ partie, titel, verlasse, kopf }: Props) {
       {t(ton.an ? 'spiel.tonAn' : 'spiel.tonAus')}
     </Button>
   )
-  const revanche = sicht?.phase === 'fertig' && sicht.revanche
+  const revanche = sicht?.phase === 'fertig' && !sicht.gegnerWeg && sicht.revanche
   const revancheKnopf = revanche && !revanche.ich && partie.revanche && (
     <Button
       disabled={beschaeftigt}
@@ -65,6 +65,12 @@ export function Spieltisch({ partie, titel, verlasse, kopf }: Props) {
   let inhalt: ReactNode
   if (weg) inhalt = <p role="alert">{t('online.fehler.nicht_gefunden')}</p>
   else if (!sicht) inhalt = ladefehler ? <Fehler nochmals={lade} /> : <Laden />
+  else if (sicht.gegnerWeg && !imGefecht)
+    inhalt = (
+      <p role="status" className="text-lg">
+        {t('spiel.gegnerWeg')}
+      </p>
+    )
   else if (!sicht.ichBereit)
     inhalt = (
       <Aufstellung

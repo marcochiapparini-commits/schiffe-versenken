@@ -38,6 +38,8 @@ export interface Sicht {
   versenkt: Schiff[]
   /** Erst am Schluss bekannt. */
   gegnerSchiffe: Schiff[] | null
+  /** Die andere Person hat das Spiel beendet. */
+  gegnerWeg?: boolean
   /** Wer nochmals will. Nur zu zweit, der Computer ist immer bereit. */
   revanche?: { ich: boolean; gegner: boolean }
 }
