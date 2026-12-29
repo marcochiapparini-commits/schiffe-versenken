@@ -1,0 +1,77 @@
+import { afterEach, expect, it, vi } from 'vitest'
+import { render } from 'vitest-browser-react'
+import { computerPartie } from './computerPartie'
+import { PartieFehler, type Partie } from './partie'
+import { felderVon, koordinate, zufallsflotte, type Schiff } from './regeln'
+import { Spieltisch } from './Spieltisch'
+
+afterEach(() => vi.restoreAllMocks())
+
+const zeige = (partie: Partie) =>
+  render(<Spieltisch partie={partie} titel="Test" verlasse={() => {}} />)
+
+function legeStandAn(meine: number[] = []) {
+  const computer: Schiff[] = zufallsflotte()
+  const stand = { version: 1, ich: zufallsflotte(), computer, meine, seine: [], ichAmZug: true }
+  localStorage.setItem('partie-computer', JSON.stringify(stand))
+  return computer
+}
+
+it('stellt von Hand auf, dreht und weist unmögliche Plätze ab', async () => {
+  const seite = await zeige(computerPartie())
+  const feld = (name: string) => seite.getByRole('button', { name, exact: true })
+
+  await feld('H1, frei').click()
+  await expect.element(seite.getByText('Hier passt das Schiff nicht.')).toBeVisible()
+  await feld('A1, frei').click()
+  await expect.element(feld('E1, Schiff')).toBeVisible()
+
+  await seite.getByRole('button', { name: 'Senkrecht drehen' }).click()
+  await feld('J1, frei').click()
+  await expect.element(feld('J4, Schiff')).toBeVisible()
+  await expect.element(seite.getByRole('button', { name: 'Bereit' })).toBeDisabled()
+
+  await seite.getByRole('button', { name: 'Zufällig aufstellen' }).click()
+  await seite.getByRole('button', { name: 'Bereit' }).click()
+  await expect.element(seite.getByText(/am Zug/)).toBeVisible()
+})
+
+it('zeigt Treffer, Versenkt und den Sieg', async () => {
+  const computer = legeStandAn()
+  const seite = await zeige(computerPartie())
+  const felder = computer.flatMap(felderVon)
+  for (const [i, feld] of felder.entries()) {
+    await seite.getByRole('button', { name: `${koordinate(feld)}, frei`, exact: true }).click()
+    if (i === 0) await expect.element(seite.getByText(/Treffer! Du darfst nochmals/)).toBeVisible()
+    if (i === 4) await expect.element(seite.getByText(/: versenkt!/)).toBeVisible()
+  }
+  await expect.element(seite.getByText('Gewonnen!')).toBeVisible()
+})
+
+it('lässt nach einem Fehlschuss den Computer ran', async () => {
+  const belegt = legeStandAn().flatMap(felderVon)
+  const leer = Array.from({ length: 100 }, (_, i) => i).find((f) => !belegt.includes(f)) as number
+  const seite = await zeige(computerPartie())
+  await seite.getByRole('button', { name: `${koordinate(leer)}, frei`, exact: true }).click()
+  await expect.element(seite.getByText('Der Gegner ist am Zug')).toBeVisible()
+  await expect.element(seite.getByText(/^Der Gegner (schiesst|trifft)/)).toBeVisible()
+})
+
+it('meldet Netzfehler beim Laden und beim Schiessen', async () => {
+  vi.spyOn(console, 'error').mockImplementation(() => {})
+  legeStandAn()
+  const partie = computerPartie()
+  const stand = vi.fn(partie.stand).mockRejectedValueOnce(new Error('Netz weg'))
+  const schiessen = vi.fn().mockRejectedValue(new Error('Netz weg'))
+  const seite = await zeige({ ...partie, stand, schiessen })
+  await seite.getByRole('button', { name: 'Nochmals versuchen' }).click()
+  await seite.getByRole('button', { name: 'A1, frei' }).click()
+  await expect.element(seite.getByText(/Prüfe die Verbindung/)).toBeVisible()
+})
+
+it('erklärt, wenn es die Partie nicht mehr gibt', async () => {
+  const stand = () => Promise.reject(new PartieFehler('nicht_gefunden'))
+  const seite = await zeige({ ...computerPartie(), stand })
+  await expect.element(seite.getByText(/gibt es nicht mehr/)).toBeVisible()
+  await expect.element(seite.getByRole('button', { name: 'Neues Spiel' })).toBeVisible()
+})

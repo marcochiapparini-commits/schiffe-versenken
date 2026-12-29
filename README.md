@@ -1,37 +1,24 @@
-# App-Vorlage
+# Schiffe versenken
 
-Startpunkt für neue Apps nach dem Masterkonzept App-Entwicklung 2.0: React, TypeScript, Tailwind CSS, Supabase, Netlify.
+Schiffe versenken für zwei Personen auf zwei Handys oder allein gegen den Computer. Im Browser, ohne Konto.
 
-## Neue App starten
+## Spielen
 
-1. **Repo erstellen:** Auf GitHub «Use this template» wählen, dann «Create a new repository», privat.
-2. **Prompt 0 ausführen:** Das neue Repo in Claude Code öffnen und `/phase 0 Meine App-Idee in zwei bis drei Sätzen` eingeben. Claude schlägt die Stufe S, M oder L vor.
-3. **Stufe freigeben:** Claude setzt danach App-Namen und Stufe ein und legt die Pflichtdokumente an.
-4. **Dienste verbinden:** Netlify und Supabase nach [docs/einrichtung.md](docs/einrichtung.md), spätestens in Phase 4.
+1. **Zu zweit:** «Neues Spiel erstellen», dann Link oder Code an die andere Person schicken. Sie tippt auf «Mitspielen».
+2. **Allein:** «Gegen den Computer» starten.
+3. Schiffe von Hand oder zufällig aufstellen und «Bereit» tippen.
 
-Danach geht es Phase für Phase weiter, jeweils nach deiner Freigabe. Welche Phasen und Dokumente zu welcher Stufe gehören, steht in [docs/leitfaden.md](docs/leitfaden.md).
+Schiffe dürfen sich nicht berühren. Nach einem Treffer darf man nochmals schiessen.
 
-## Lokal ausprobieren
+## Entwickeln
 
 ```sh
 npm install
 npm run dev
 ```
 
-Das läuft ohne Konto und ohne Schlüssel; Daten bleiben im Browser. Für Datenbank, Anmeldung und KI braucht es Supabase, siehe [docs/einrichtung.md](docs/einrichtung.md).
+So läuft das Spiel gegen den Computer. Für das Spiel zu zweit braucht es Supabase, siehe [docs/einrichtung.md](docs/einrichtung.md).
 
-## Was drin ist
-
-- Beispielfunktion «Notizen» als Muster für ein Modul mit allen Zuständen, in Deutsch und Englisch
-- Anmeldung per E-Mail-Link, Kontolöschung, Zugriffsrechte in der Datenbank
-- KI-Beispiel mit versionierten Prompts, Einwilligung, Tageskontingent, Monatsbudget und Moderation
-- Einwilligung vor Fehlerüberwachung (Sentry)
-- Tests für Logik, Komponenten, Abläufe, Barrierefreiheit, Zugriffsrechte und KI-Ausgaben
-- Prüfungen bei jeder Änderung auf GitHub, Vorschau je Pull Request über Netlify
-- Dokumentvorlagen für S, M und L sowie die neun Phasen-Prompts
-
-Die Regeln für die Entwicklung mit KI stehen in [CLAUDE.md](CLAUDE.md).
-
-## Vorlage pflegen
-
-Verbesserungen aus einem Projekt als Pull Request hierher zurückbringen. Bestehende Apps übernehmen sie nicht automatisch.
+- Was die App kann und was bewusst nicht: [docs/kurzkonzept.md](docs/kurzkonzept.md)
+- Regeln für die Entwicklung: [CLAUDE.md](CLAUDE.md)
+- Herkunft der Bilder und Geräusche: [docs/medien.md](docs/medien.md)

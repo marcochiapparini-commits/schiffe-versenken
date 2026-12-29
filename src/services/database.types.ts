@@ -3,112 +3,17 @@ export type Json = string | number | boolean | null | { [key: string]: Json | un
 export type Database = {
   public: {
     Tables: {
-      ki_aufrufe: {
-        Row: {
-          erstellt_am: string
-          id: string
-          kosten_mikro_usd: number
-          modell: string
-          nutzer_id: string | null
-          prompt: string
-          status: string
-          tokens_aus: number
-          tokens_ein: number
-        }
-        ComputedFields: never
-        Insert: {
-          erstellt_am?: string
-          id?: string
-          kosten_mikro_usd: number
-          modell: string
-          nutzer_id?: string | null
-          prompt: string
-          status?: string
-          tokens_aus?: number
-          tokens_ein?: number
-        }
-        Update: {
-          erstellt_am?: string
-          id?: string
-          kosten_mikro_usd?: number
-          modell?: string
-          nutzer_id?: string | null
-          prompt?: string
-          status?: string
-          tokens_aus?: number
-          tokens_ein?: number
-        }
-        Relationships: []
-      }
-      notizen: {
-        Row: {
-          erstellt_am: string
-          geaendert_am: string
-          id: string
-          nutzer_id: string
-          text: string
-          titel: string
-        }
-        ComputedFields: never
-        Insert: {
-          erstellt_am?: string
-          geaendert_am?: string
-          id?: string
-          nutzer_id?: string
-          text?: string
-          titel: string
-        }
-        Update: {
-          erstellt_am?: string
-          geaendert_am?: string
-          id?: string
-          nutzer_id?: string
-          text?: string
-          titel?: string
-        }
-        Relationships: []
-      }
-      profile: {
-        Row: {
-          anzeigename: string | null
-          erstellt_am: string
-          geaendert_am: string
-          id: string
-          ki_einwilligung_am: string | null
-        }
-        ComputedFields: never
-        Insert: {
-          anzeigename?: string | null
-          erstellt_am?: string
-          geaendert_am?: string
-          id: string
-          ki_einwilligung_am?: string | null
-        }
-        Update: {
-          anzeigename?: string | null
-          erstellt_am?: string
-          geaendert_am?: string
-          id?: string
-          ki_einwilligung_am?: string | null
-        }
-        Relationships: []
-      }
+      [_ in never]: never
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
-      ki_reservieren: {
-        Args: {
-          p_aufrufe_pro_tag: number
-          p_hoechstkosten_mikro_usd: number
-          p_modell: string
-          p_monatsbudget_mikro_usd: number
-          p_nutzer: string
-          p_prompt: string
-        }
-        Returns: string
-      }
+      spiel_aufstellen: { Args: { p_id: string; p_schiffe: Json; p_token: string }; Returns: Json }
+      spiel_beitreten: { Args: { p_code: string; p_token: string }; Returns: Json }
+      spiel_erstellen: { Args: { p_token: string }; Returns: Json }
+      spiel_schiessen: { Args: { p_feld: number; p_id: string; p_token: string }; Returns: Json }
+      spiel_stand: { Args: { p_id: string; p_token: string }; Returns: Json }
     }
     Enums: {
       [_ in never]: never

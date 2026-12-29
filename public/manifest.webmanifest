@@ -1,6 +1,6 @@
 {
-  "name": "App-Vorlage",
-  "short_name": "App-Vorlage",
+  "name": "Schiffe versenken",
+  "short_name": "Schiffe versenken",
   "lang": "de",
   "start_url": "/",
   "display": "standalone",

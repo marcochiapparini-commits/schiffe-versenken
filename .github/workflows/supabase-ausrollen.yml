@@ -1,6 +1,6 @@
 name: Supabase ausrollen
 
-# Migrationen und Edge Functions, nur auf Knopfdruck und nur vom Hauptbranch.
+# Migrationen, nur auf Knopfdruck und nur vom Hauptbranch.
 # Benötigte Secrets: SUPABASE_ACCESS_TOKEN sowie je Umgebung
 # SUPABASE_DB_PASSWORD_STAGING / _PRODUCTION und SUPABASE_PROJECT_REF_STAGING / _PRODUCTION
 on:
@@ -33,4 +33,3 @@ jobs:
       - run: npm ci
       - run: npx supabase link --project-ref "$SUPABASE_PROJECT_REF"
       - run: npx supabase db push
-      - run: npx supabase functions deploy --project-ref "$SUPABASE_PROJECT_REF"

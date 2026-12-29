@@ -54,6 +54,23 @@ jobs:
       - name: Generierte Typen müssen zum Schema passen
         run: npm run db:types && git diff --exit-code src/services/database.types.ts
 
+  online:
+    name: Partie zu zweit
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version-file: .nvmrc, cache: npm }
+      - run: npm ci
+      - run: npx playwright install --with-deps --only-shell chromium
+      - run: npx supabase start -x studio,storage-api,imgproxy,edge-runtime,logflare,vector,mailpit,postgres-meta,supavisor
+      - name: Ganze Partie mit zwei Browsern
+        run: |
+          eval "$(npx supabase status -o env | grep -E '^(API_URL|PUBLISHABLE_KEY)=')"
+          export VITE_SUPABASE_URL=$API_URL VITE_SUPABASE_PUBLISHABLE_KEY=$PUBLISHABLE_KEY
+          npm run test:online
+
   geheimnisse:
     name: Keine Schlüssel im Repository
     runs-on: ubuntu-latest

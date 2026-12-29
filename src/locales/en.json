@@ -1,18 +1,24 @@
 {
   "app": {
-    "name": "App-Vorlage",
-    "zumInhalt": "Skip to content"
+    "name": "Schiffe versenken",
+    "zumInhalt": "Skip to content",
+    "sprache": "Language"
   },
   "nav": {
     "haupt": "Main navigation",
     "start": "Home",
-    "notizen": "Notes",
-    "konto": "Account"
+    "computer": "Vs computer"
   },
   "start": {
-    "titel": "Ready for your app",
-    "text": "This starter works. The notes show how a feature is structured.",
-    "los": "View the example"
+    "titel": "Battleship",
+    "text": "Play together on two phones or alone against the computer. No account needed.",
+    "zuZweit": "Two players",
+    "erstellen": "Create new game",
+    "weiter": "Continue playing",
+    "ersetzenFrage": "You still have an open two-player game. Start a new one anyway?",
+    "code": "Code from the other person",
+    "mitCode": "Join",
+    "computer": "Start game"
   },
   "zustand": {
     "laden": "Loading …",
@@ -20,40 +26,7 @@
     "nochmals": "Try again",
     "nichtGefunden": "This page does not exist.",
     "zurStartseite": "Go to home page",
-    "offline": "You are offline. Changes are only saved once you are connected."
-  },
-  "notizen": {
-    "titel": "Notes",
-    "neu": "New note",
-    "feldTitel": "Title",
-    "feldText": "Text",
-    "speichern": "Save",
-    "loeschen": "Delete “{{titel}}”",
-    "loeschenFrage": "Really delete the note “{{titel}}”?",
-    "leer": "No notes yet. Write your first one above.",
-    "anmelden": "Sign in to save notes.",
-    "zurAnmeldung": "Go to sign-in",
-    "titelVorschlagen": "Suggest a title (AI)",
-    "ki": {
-      "einwilligung": "First allow your texts to be sent to the AI service under “Account”.",
-      "limit": "The AI quota is used up for now. Please try again tomorrow.",
-      "abgelehnt": "There is no suggestion for this text.",
-      "unbekannt": "The suggestion did not work. Please try again later."
-    }
-  },
-  "konto": {
-    "titel": "Account",
-    "ohneBackend": "No backend is set up. Your data stays in this browser.",
-    "email": "Email",
-    "linkSenden": "Send sign-in link",
-    "linkGesendet": "Check your inbox. The link signs you in.",
-    "angemeldetAls": "Signed in as {{email}}",
-    "abmelden": "Sign out",
-    "loeschen": "Delete account and all data",
-    "loeschenFrage": "Permanently delete your account and all data? This cannot be undone.",
-    "sprache": "Language",
-    "ki": "Allow AI features",
-    "kiHinweis": "For suggestions, the text of your note is sent to Anthropic (USA). You can turn this off at any time."
+    "offline": "You are offline. You can keep playing against the computer."
   },
   "einwilligung": {
     "titel": "Allow error reports?",
@@ -64,6 +37,83 @@
   },
   "datenschutz": {
     "titel": "Privacy",
-    "platzhalter": "Placeholder: replace with the reviewed privacy policy before publishing."
+    "partie": "For a two-player game we store the game code, ship placement and moves on a Supabase server in Zurich. We ask for neither name nor email. After 24 hours the game can no longer be opened, and it is permanently deleted when the next new game is created.",
+    "geraet": "On your device, the browser stores the language, the sound setting and the access to your current game. Games against the computer stay entirely on your device.",
+    "dienste": "The app is delivered by Netlify. Netlify and Supabase process technically necessary data such as the IP address.",
+    "entwurf": "Draft: this text has not been legally reviewed yet."
+  },
+  "computer": {
+    "titel": "Against the computer"
+  },
+  "online": {
+    "titel": "Two players",
+    "ohneBackend": "Two-player games are not set up here. You can still play against the computer.",
+    "eingeladen": "You are invited to game {{code}}.",
+    "beitreten": "Join game",
+    "einladung": "Send the link or this code to the other person:",
+    "teilen": "Share link",
+    "kopiert": "Link copied.",
+    "fehler": {
+      "nicht_gefunden": "This game no longer exists. Games are deleted after 24 hours.",
+      "voll": "This game already has two players.",
+      "ausgelastet": "Too many games are running right now. Try again later.",
+      "ungueltig": "That did not work. Try again.",
+      "nicht_erlaubt": "That is not possible right now.",
+      "unbekannt": "No connection to the server. Try again."
+    }
+  },
+  "aufstellung": {
+    "titel": "Place your ships",
+    "hilfe": "Pick a ship, then tap the sea. Ships must not touch, not even diagonally.",
+    "steht": "placed",
+    "passtNicht": "The ship does not fit here.",
+    "senkrecht": "Turn vertical",
+    "waagrecht": "Turn horizontal",
+    "zufall": "Place randomly",
+    "bereit": "Ready"
+  },
+  "schiff": {
+    "traeger": "Aircraft carrier",
+    "schlacht": "Battleship",
+    "fregatte": "Frigate",
+    "uboot": "Submarine",
+    "patrouille": "Patrol boat"
+  },
+  "spiel": {
+    "feld": "{{ort}}, {{zustand}}",
+    "zustand": {
+      "frei": "free",
+      "schiff": "ship",
+      "daneben": "miss",
+      "treffer": "hit",
+      "versenkt": "sunk"
+    },
+    "gegnerFeld": "Enemy waters",
+    "eigenesFeld": "Your waters",
+    "eigenesFeldStand": "Your waters, {{uebrig}} of 5 ships left",
+    "ichAmZug": "Your turn",
+    "gegnerAmZug": "Opponent's turn",
+    "gewonnen": "You won!",
+    "verloren": "You lost",
+    "ereignis": {
+      "ich": {
+        "daneben": "{{ort}}: miss",
+        "treffer": "{{ort}}: hit! Go again.",
+        "versenkt": "{{ort}}: sunk!"
+      },
+      "gegner": {
+        "daneben": "The opponent fires at {{ort}}: miss",
+        "treffer": "The opponent hits {{ort}}",
+        "versenkt": "The opponent sinks your ship at {{ort}}"
+      }
+    },
+    "warteAufBeitritt": "Your ships are placed. Wait for the other person to join.",
+    "warteAufAufstellung": "Your ships are placed. The other person is still placing theirs.",
+    "tonAn": "Sound on",
+    "tonAus": "Sound off",
+    "zugFehler": "That did not work. Check your connection and try again.",
+    "neu": "New game",
+    "verlassen": "End game",
+    "verlassenFrage": "Really end this game? You cannot continue it afterwards."
   }
 }
