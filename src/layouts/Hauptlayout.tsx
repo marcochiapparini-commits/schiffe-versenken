@@ -35,18 +35,18 @@ export function Hauptlayout() {
         {t('app.zumInhalt')}
       </a>
       <header className="bg-primaer text-white">
-        <div className="mx-auto flex max-w-2xl flex-wrap items-center justify-between gap-x-6 px-4 py-2">
-          <Link to="/" className="font-bold">
+        <div className="mx-auto flex max-w-2xl items-center justify-between gap-x-2 px-4">
+          <Link to="/" className="inline-flex min-h-11 items-center font-bold">
             {t('app.name')}
           </Link>
-          <nav aria-label={t('nav.haupt')} className="flex gap-1">
+          <nav aria-label={t('nav.haupt')} className="flex">
             {ziele.map(({ pfad, text }) => (
               <NavLink
                 key={pfad}
                 to={pfad}
                 end
                 className={({ isActive }) =>
-                  `inline-flex min-h-11 items-center px-3 ${isActive ? 'underline underline-offset-8' : ''}`
+                  `inline-flex min-h-11 items-center px-2 text-sm ${isActive ? 'underline underline-offset-8' : ''}`
                 }
               >
                 {t(text)}

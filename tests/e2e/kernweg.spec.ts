@@ -11,7 +11,7 @@ test('Kernnutzen: gegen den Computer spielen, neu laden, beenden', async ({ page
   await page.getByRole('button', { name: 'Bereit' }).click()
 
   // Wer beginnt, ist Zufall. Der Computer schiesst, bis er danebentrifft.
-  await expect(page.getByText('Du bist am Zug')).toBeVisible({ timeout: 25_000 })
+  await expect(page.getByText(/Du bist dran/)).toBeVisible({ timeout: 25_000 })
   await page.getByRole('button', { name: 'A1, frei', exact: true }).click()
   const beschossen = page.getByRole('button', { name: /^A1, (daneben|Treffer)$/ })
   await expect(beschossen).toBeVisible()
@@ -36,10 +36,10 @@ test('Spielfeld lässt sich mit den Pfeiltasten bedienen', async ({ page }) => {
 
 test('Ton und Sprache bleiben nach dem Neuladen erhalten', async ({ page }) => {
   await page.goto('/computer')
-  await page.getByRole('button', { name: 'Ton an' }).click()
+  await page.getByRole('button', { name: /Ton an/ }).click()
   await page.getByLabel('Sprache').selectOption('en')
   await page.reload()
-  await expect(page.getByRole('button', { name: 'Sound off' })).toBeVisible()
+  await expect(page.getByRole('button', { name: /Sound off/ })).toBeVisible()
   await expect(page.locator('html')).toHaveAttribute('lang', 'en')
 })
 
@@ -53,3 +53,28 @@ for (const schema of ['light', 'dark'] as const) {
     }
   })
 }
+
+test('Gefecht passt ohne Scrollen auf ein kleines Handy, und der Ton spielt', async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 620 })
+  await page.addInitScript(() => {
+    const original = AudioBufferSourceNode.prototype.start
+    AudioBufferSourceNode.prototype.start = function (...angaben) {
+      document.documentElement.dataset.ton = this.context.state
+      return original.apply(this, angaben)
+    }
+  })
+  await page.goto('/computer')
+  await page.getByRole('button', { name: 'Zufällig aufstellen' }).click()
+  await page.getByRole('button', { name: 'Bereit' }).click()
+  await expect(page.getByText(/Du bist dran/)).toBeVisible({ timeout: 25_000 })
+  await page.evaluate(() => window.scrollTo(0, 0))
+  for (const teil of [
+    page.getByText(/Du bist dran/),
+    page.getByRole('group', { name: 'Gegnerisches Meer' }),
+    page.getByRole('img', { name: /^Dein Meer/ }),
+    page.getByRole('button', { name: 'Spiel beenden' }),
+  ])
+    await expect(teil).toBeInViewport({ ratio: 1 })
+  await page.getByRole('button', { name: 'A1, frei', exact: true }).click()
+  await expect(page.locator('html')).toHaveAttribute('data-ton', 'running')
+})

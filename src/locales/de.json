@@ -7,7 +7,7 @@
   "nav": {
     "haupt": "Hauptnavigation",
     "start": "Start",
-    "computer": "Gegen Computer"
+    "computer": "Computer"
   },
   "start": {
     "titel": "Schiffe versenken",
@@ -91,8 +91,8 @@
     "gegnerFeld": "Gegnerisches Meer",
     "eigenesFeld": "Dein Meer",
     "eigenesFeldStand": "Dein Meer, noch {{uebrig}} von 5 Schiffen",
-    "ichAmZug": "Du bist am Zug",
-    "gegnerAmZug": "Der Gegner ist am Zug",
+    "ichAmZug": "Du bist dran, schiess!",
+    "gegnerAmZug": "Warte, der Gegner ist dran",
     "gewonnen": "Gewonnen!",
     "verloren": "Verloren",
     "ereignis": {
@@ -114,6 +114,7 @@
     "zugFehler": "Das hat nicht geklappt. Prüfe die Verbindung und versuch es nochmals.",
     "neu": "Neues Spiel",
     "verlassen": "Spiel beenden",
-    "verlassenFrage": "Dieses Spiel wirklich beenden? Du kannst danach nicht weiterspielen."
+    "verlassenFrage": "Dieses Spiel wirklich beenden? Du kannst danach nicht weiterspielen.",
+    "ziele": "Noch zu versenken"
   }
 }

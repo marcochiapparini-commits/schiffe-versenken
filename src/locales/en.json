@@ -7,7 +7,7 @@
   "nav": {
     "haupt": "Main navigation",
     "start": "Home",
-    "computer": "Vs computer"
+    "computer": "Computer"
   },
   "start": {
     "titel": "Battleship",
@@ -91,8 +91,8 @@
     "gegnerFeld": "Enemy waters",
     "eigenesFeld": "Your waters",
     "eigenesFeldStand": "Your waters, {{uebrig}} of 5 ships left",
-    "ichAmZug": "Your turn",
-    "gegnerAmZug": "Opponent's turn",
+    "ichAmZug": "Your turn, fire!",
+    "gegnerAmZug": "Wait, opponent's turn",
     "gewonnen": "You won!",
     "verloren": "You lost",
     "ereignis": {
@@ -114,6 +114,7 @@
     "zugFehler": "That did not work. Check your connection and try again.",
     "neu": "New game",
     "verlassen": "End game",
-    "verlassenFrage": "Really end this game? You cannot continue it afterwards."
+    "verlassenFrage": "Really end this game? You cannot continue it afterwards.",
+    "ziele": "Left to sink"
   }
 }

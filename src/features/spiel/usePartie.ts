@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { meldeFehler } from '@/services/ueberwachung'
-import { aktiviereTon, spieleGeraeusch } from './geraeusche'
+import { spieleGeraeusch } from './geraeusche'
 import { PartieFehler, type Partie } from './partie'
 import { ereignisZwischen, type Ereignis, type Sicht } from './regeln'
 
@@ -38,7 +38,6 @@ export function usePartie(partie: Partie) {
     lade()
     return partie.beobachte(uebernimm, setLadefehler)
   }, [partie, lade, uebernimm])
-  useEffect(aktiviereTon, [])
 
   async function fuehreAus(aktion: Promise<Sicht>) {
     setBeschaeftigt(true)

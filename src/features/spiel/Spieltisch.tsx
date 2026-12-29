@@ -4,7 +4,7 @@ import { Button } from '@/components/Button'
 import { Fehler, Laden } from '@/components/Zustaende'
 import { Aufstellung } from './Aufstellung'
 import { Gefecht } from './Gefecht'
-import { useTon } from './geraeusche'
+import { spieleGeraeusch, useTon } from './geraeusche'
 import { PartieFehler, type Partie } from './partie'
 import type { Sicht } from './regeln'
 import { Spielfeld } from './Spielfeld'
@@ -25,9 +25,36 @@ export function Spieltisch({ partie, titel, verlasse, kopf }: Props) {
   const { sicht, ereignis, ladefehler, aktionsfehler, beschaeftigt, lade, fuehreAus } =
     usePartie(partie)
 
+  const weg = ladefehler instanceof PartieFehler
+  const zuEnde = weg || sicht?.phase === 'fertig'
+  const imGefecht = !weg && sicht?.ichBereit && ['spielen', 'fertig'].includes(sicht.phase)
+
+  const tonKnopf = (
+    <Button
+      art="sekundaer"
+      onClick={() => {
+        ton.schalte()
+        // Hörprobe: So merkt man gleich, ob das Handy stumm ist.
+        if (!ton.an) spieleGeraeusch('treffer')
+      }}
+    >
+      <span aria-hidden>{ton.an ? '🔊' : '🔇'}&nbsp;</span>
+      {t(ton.an ? 'spiel.tonAn' : 'spiel.tonAus')}
+    </Button>
+  )
+  const verlassenKnopf = (
+    <Button
+      art={zuEnde ? 'primaer' : 'sekundaer'}
+      onClick={() => {
+        if (zuEnde || window.confirm(t('spiel.verlassenFrage'))) verlasse()
+      }}
+    >
+      {t(zuEnde ? 'spiel.neu' : 'spiel.verlassen')}
+    </Button>
+  )
+
   let inhalt: ReactNode
-  if (ladefehler instanceof PartieFehler)
-    inhalt = <p role="alert">{t('online.fehler.nicht_gefunden')}</p>
+  if (weg) inhalt = <p role="alert">{t('online.fehler.nicht_gefunden')}</p>
   else if (!sicht) inhalt = ladefehler ? <Fehler nochmals={lade} /> : <Laden />
   else if (!sicht.ichBereit)
     inhalt = (
@@ -36,7 +63,22 @@ export function Spieltisch({ partie, titel, verlasse, kopf }: Props) {
         bereit={(schiffe) => void fuehreAus(partie.aufstellen(schiffe))}
       />
     )
-  else if (sicht.phase === 'warten' || sicht.phase === 'aufstellen')
+  else if (imGefecht)
+    inhalt = (
+      <Gefecht
+        sicht={sicht}
+        ereignis={ereignis}
+        beschaeftigt={beschaeftigt}
+        schiesse={(feld) => void fuehreAus(partie.schiessen(feld))}
+        knoepfe={
+          <div className="flex flex-col gap-1">
+            {tonKnopf}
+            {verlassenKnopf}
+          </div>
+        }
+      />
+    )
+  else
     inhalt = (
       <>
         <p role="status" className="text-lg">
@@ -45,40 +87,21 @@ export function Spieltisch({ partie, titel, verlasse, kopf }: Props) {
         <Spielfeld beschriftung={t('spiel.eigenesFeld')} schiffe={sicht.eigeneSchiffe} />
       </>
     )
-  else
-    inhalt = (
-      <Gefecht
-        sicht={sicht}
-        ereignis={ereignis}
-        beschaeftigt={beschaeftigt}
-        schiesse={(feld) => void fuehreAus(partie.schiessen(feld))}
-      />
-    )
 
-  const zuEnde = ladefehler instanceof PartieFehler || sicht?.phase === 'fertig'
   return (
-    <div className="mx-auto max-w-lg space-y-4">
-      <div className="flex items-center justify-between gap-3">
+    <div className={`mx-auto max-w-lg ${imGefecht ? '-my-4 space-y-2' : 'space-y-4'}`}>
+      <div className={imGefecht ? 'sr-only' : 'flex items-center justify-between gap-3'}>
         <h1 className="text-2xl font-bold">{titel}</h1>
-        <Button art="sekundaer" onClick={ton.schalte}>
-          {t(ton.an ? 'spiel.tonAn' : 'spiel.tonAus')}
-        </Button>
+        {!imGefecht && tonKnopf}
       </div>
       {sicht && !ladefehler && kopf?.(sicht)}
-      {inhalt}
       {aktionsfehler && (
         <p role="alert" className="text-fehler">
           {t('spiel.zugFehler')}
         </p>
       )}
-      <Button
-        art={zuEnde ? 'primaer' : 'sekundaer'}
-        onClick={() => {
-          if (zuEnde || window.confirm(t('spiel.verlassenFrage'))) verlasse()
-        }}
-      >
-        {t(zuEnde ? 'spiel.neu' : 'spiel.verlassen')}
-      </Button>
+      {inhalt}
+      {!imGefecht && verlassenKnopf}
     </div>
   )
 }
