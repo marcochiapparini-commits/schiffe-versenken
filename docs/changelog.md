@@ -8,6 +8,7 @@ Neueste Version zuoberst. Je Version: Neu, Geändert, Behoben, Entfernt. Auch ne
 
 ### Neu
 
+- Spielfeld in 3D: gekipptes Meer, Schiffe mit Höhe. Eine Kanonenkugel fliegt im Bogen zum gewählten Feld, erst beim Einschlag steht der Ausgang fest. Wer im Handy «Bewegung reduzieren» eingestellt hat, sieht das Ergebnis sofort.
 - «Revanche» nach einer Partie zu zweit: Wollen beide, beginnt eine neue Runde ohne neuen Link.
 - Migration `20261229180041_revanche`: zwei Spalten und die Funktion `spiel_revanche`. Ausgerollt im Supabase-Projekt «schiffe-versenken».
 

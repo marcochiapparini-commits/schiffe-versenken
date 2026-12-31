@@ -83,3 +83,47 @@ test('Gefecht passt ohne Scrollen auf ein kleines Handy, und der Ton spielt', as
   await page.getByRole('button', { name: 'A1, frei', exact: true }).click()
   await expect(page.locator('html')).toHaveAttribute('data-ton', 'running')
 })
+
+test('Die Kugel fliegt zum gewählten Feld, erst danach steht der Ausgang fest', async ({
+  page,
+}) => {
+  await page.goto('/computer')
+  await page.getByRole('button', { name: 'Zufällig aufstellen' }).click()
+  await page.getByRole('button', { name: 'Bereit' }).click()
+  await expect(page.getByText(/Du bist dran/)).toBeVisible({ timeout: 25_000 })
+  // Im Browser messen: Zwischen zwei Playwright-Befehlen wäre die Kugel schon gelandet.
+  const { abstand, vorher } = await page.evaluate(async () => {
+    const feld = document.querySelector('button[aria-label^="G4,"]') as HTMLElement
+    const mitte = (e: Element) => {
+      const { x, y, width, height } = e.getBoundingClientRect()
+      return { x: x + width / 2, y: y + height / 2 }
+    }
+    feld.click()
+    const suche = () => document.querySelector('.animate-bogen > *')
+    while (!suche()) await new Promise(requestAnimationFrame)
+    const kugel = suche() as Element
+    let ort = mitte(kugel)
+    const vorher = feld.getAttribute('aria-label')
+    while (kugel.isConnected) {
+      ort = mitte(kugel)
+      await new Promise(requestAnimationFrame)
+    }
+    const ziel = mitte(feld)
+    return { vorher, abstand: Math.hypot(ort.x - ziel.x, ort.y - ziel.y) / feld.offsetWidth }
+  })
+  expect(vorher).toBe('G4, frei')
+  expect(abstand).toBeLessThan(1)
+  await expect(page.getByRole('button', { name: /^G4, (daneben|Treffer)$/ })).toBeVisible()
+})
+
+test('Ohne Bewegung kommt der Ausgang sofort', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.goto('/computer')
+  await page.getByRole('button', { name: 'Zufällig aufstellen' }).click()
+  await page.getByRole('button', { name: 'Bereit' }).click()
+  await expect(page.getByText(/Du bist dran/)).toBeVisible({ timeout: 25_000 })
+  await page.getByRole('button', { name: 'G4, frei', exact: true }).click()
+  await expect(page.getByRole('button', { name: /^G4, (daneben|Treffer)$/ })).toBeVisible({
+    timeout: 400,
+  })
+})

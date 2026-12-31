@@ -15,6 +15,8 @@ import { Spielfeld } from './Spielfeld'
 interface Props {
   sicht: Sicht
   ereignis: Ereignis | null
+  /** Kugel, die gerade fliegt. Der Ausgang steht erst nach der Landung fest. */
+  flug: Pick<Ereignis, 'wer' | 'feld'> | null
   schiesse: (feld: number) => void
   beschaeftigt: boolean
   /** Ton und Beenden: stehen neben dem eigenen Feld, damit alles auf einen Bildschirm passt. */
@@ -29,7 +31,7 @@ const anzeige = {
   gegnerWeg: { zeichen: '👋', klassen: 'border border-rand bg-flaeche text-text' },
 }
 
-export function Gefecht({ sicht, ereignis, schiesse, beschaeftigt, knoepfe }: Props) {
+export function Gefecht({ sicht, ereignis, flug, schiesse, beschaeftigt, knoepfe }: Props) {
   const { t } = useTranslation()
   const versenkteEigene = versenkteVon(sicht.gegnerSchuesse, sicht.eigeneSchiffe)
   const fertig = sicht.phase === 'fertig'
@@ -59,7 +61,7 @@ export function Gefecht({ sicht, ereignis, schiesse, beschaeftigt, knoepfe }: Pr
       {/* So gross wie möglich, aber nur so hoch, dass das eigene Feld darunter noch Platz hat. */}
       <section
         aria-labelledby="gegner"
-        className="mx-auto w-[min(100%,calc(100dvh-23.5rem))] min-w-64"
+        className="mx-auto w-[min(100%,calc((100dvh-22rem)/0.81))] min-w-64"
       >
         <h2 id="gegner" className="text-sm font-semibold">
           {t('spiel.gegnerFeld')}
@@ -72,6 +74,7 @@ export function Gefecht({ sicht, ereignis, schiesse, beschaeftigt, knoepfe }: Pr
           versenkt={sicht.versenkt}
           aktiv={laeuft ? sicht.ichAmZug : undefined}
           gesperrt={!laeuft || !sicht.ichAmZug || beschaeftigt}
+          flug={flug?.wer === 'ich' ? flug.feld : undefined}
           waehle={(feld) => {
             if (!sicht.meineSchuesse.includes(feld)) schiesse(feld)
           }}
@@ -79,7 +82,7 @@ export function Gefecht({ sicht, ereignis, schiesse, beschaeftigt, knoepfe }: Pr
       </section>
 
       <div className="flex gap-4">
-        <section aria-labelledby="eigenes" className="w-40 shrink-0">
+        <section aria-labelledby="eigenes" className="w-44 shrink-0">
           <h2 id="eigenes" className="text-sm font-semibold">
             {t('spiel.eigenesFeld')}
           </h2>
@@ -92,6 +95,7 @@ export function Gefecht({ sicht, ereignis, schiesse, beschaeftigt, knoepfe }: Pr
             treffer={trefferVon(sicht.gegnerSchuesse, sicht.eigeneSchiffe)}
             versenkt={versenkteEigene}
             aktiv={laeuft ? !sicht.ichAmZug : undefined}
+            flug={flug?.wer === 'gegner' ? flug.feld : undefined}
           />
         </section>
         <div className="flex min-w-0 flex-1 flex-col justify-between gap-1">

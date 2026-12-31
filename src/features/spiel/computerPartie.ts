@@ -10,7 +10,8 @@ import {
 } from './regeln'
 
 const SCHLUESSEL = 'partie-computer'
-export const DENKPAUSE = 1100
+/** Länger als der Flug einer Kugel, damit man jeden Einschlag in Ruhe sieht. */
+export const DENKPAUSE = 1700
 
 interface Stand {
   version: number

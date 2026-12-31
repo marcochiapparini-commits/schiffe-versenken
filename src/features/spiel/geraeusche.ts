@@ -1,10 +1,13 @@
 import { useSyncExternalStore } from 'react'
 import danebenUrl from './medien/daneben.mp3'
+import schussUrl from './medien/schuss.mp3'
 import trefferUrl from './medien/treffer.mp3'
 import versenktUrl from './medien/versenkt.mp3'
 import type { Ausgang } from './regeln'
 
-const urls: Record<Ausgang, string> = {
+type Klang = Ausgang | 'schuss'
+const urls: Record<Klang, string> = {
+  schuss: schussUrl,
   daneben: danebenUrl,
   treffer: trefferUrl,
   versenkt: versenktUrl,
@@ -12,7 +15,7 @@ const urls: Record<Ausgang, string> = {
 const SCHLUESSEL = 'ton'
 
 let kontext: AudioContext | null = null
-const klaenge = new Map<Ausgang, Promise<AudioBuffer>>()
+const klaenge = new Map<Klang, Promise<AudioBuffer>>()
 
 /** Browser erlauben Ton erst nach einer Berührung. Darum beim ersten Tippen vorbereiten. */
 function bereiteVor() {
@@ -22,7 +25,7 @@ function bereiteVor() {
     if (sitzung) sitzung.type = 'playback'
     const neu = new AudioContext()
     kontext = neu
-    for (const [name, url] of Object.entries(urls) as [Ausgang, string][]) {
+    for (const [name, url] of Object.entries(urls) as [Klang, string][]) {
       const klang = fetch(url)
         .then((antwort) => antwort.arrayBuffer())
         .then((daten) => neu.decodeAudioData(daten))
@@ -46,7 +49,7 @@ export function aktiviereTon() {
 
 const istAn = () => localStorage.getItem(SCHLUESSEL) !== 'aus'
 
-export function spieleGeraeusch(name: Ausgang) {
+export function spieleGeraeusch(name: Klang) {
   const ziel = kontext
   if (!ziel || !istAn()) return
   void klaenge.get(name)?.then(
