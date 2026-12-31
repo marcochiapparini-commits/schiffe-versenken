@@ -17,6 +17,7 @@
   /* Spielfeld: gleich in hell und dunkel, weil darunter das Meerbild liegt. */
   --color-meer: #0b2a4a;
   --color-gitter: rgb(255 255 255 / 0.3);
+  --color-schatten: rgb(0 0 0 / 0.55);
   --radius-karte: 1rem;
   --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   --animate-einschlag: einschlag 0.45s ease-out;
@@ -26,6 +27,102 @@
       opacity: 0;
     }
   }
+  /* Kanonenschuss: Masse in cqw, damit er auf dem grossen und dem kleinen Meer gleich aussieht. */
+  --kugel: radial-gradient(circle at 35% 28%, #aab2bd, #3b4149 38%, #0b0d10 75%);
+  --animate-muendung: muendung 0.35s ease-out;
+  --animate-strecke: strecke linear;
+  --animate-bogen: bogen;
+  --animate-fontaene: fontaene 0.8s ease-out;
+  --animate-feuerball: feuerball 0.8s ease-out;
+  @keyframes muendung {
+    from {
+      opacity: 1;
+      scale: 0.4;
+    }
+    to {
+      opacity: 0;
+      scale: 1.5;
+    }
+  }
+  @keyframes strecke {
+    from {
+      transform: translate(var(--weg-x), var(--weg-y));
+    }
+    to {
+      transform: none;
+    }
+  }
+  @keyframes bogen {
+    from {
+      transform: translateZ(3cqw);
+      animation-timing-function: ease-out;
+    }
+    50% {
+      transform: translateZ(42cqw);
+      animation-timing-function: ease-in;
+    }
+    to {
+      transform: translateZ(1cqw);
+    }
+  }
+  @keyframes fontaene {
+    from {
+      opacity: 1;
+      scale: 0.5 0;
+    }
+    40% {
+      opacity: 0.95;
+      scale: 1 1;
+    }
+    to {
+      opacity: 0;
+      scale: 1.4 0.3;
+    }
+  }
+  @keyframes feuerball {
+    from {
+      opacity: 1;
+      scale: 0.2;
+    }
+    40% {
+      opacity: 1;
+      scale: 1;
+    }
+    to {
+      opacity: 0;
+      scale: 1.3;
+      translate: 0 -8cqw;
+    }
+  }
+}
+
+/* Das gekippte Meer. 1cqw ist ein Hundertstel der Breite des ganzen Spielfelds. */
+@utility tisch {
+  --kippung: 34deg;
+  container-type: inline-size;
+  position: relative;
+  aspect-ratio: 100 / 81;
+}
+@utility buehne {
+  position: absolute;
+  inset: 0;
+  perspective: 300cqw;
+}
+/* Filter, Deckkraft und overflow sind hier tabu: Sie drücken alles darin wieder flach. */
+@utility raum {
+  transform-style: preserve-3d;
+}
+@utility platte {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 4.5cqw;
+  transform-origin: bottom;
+  transform: rotateX(var(--kippung));
+}
+/* Kugel und Explosion schauen immer zum Spieler. */
+@utility aufrecht {
+  transform-origin: bottom;
+  transform: rotateX(calc(-1 * var(--kippung)));
 }
 
 @media (prefers-color-scheme: dark) {

@@ -22,7 +22,7 @@ interface Props {
 export function Spieltisch({ partie, titel, verlasse, kopf }: Props) {
   const { t } = useTranslation()
   const ton = useTon()
-  const { sicht, ereignis, ladefehler, aktionsfehler, beschaeftigt, lade, fuehreAus } =
+  const { sicht, ereignis, flug, ladefehler, aktionsfehler, beschaeftigt, lade, fuehreAus } =
     usePartie(partie)
 
   const weg = ladefehler instanceof PartieFehler
@@ -83,7 +83,8 @@ export function Spieltisch({ partie, titel, verlasse, kopf }: Props) {
       <Gefecht
         sicht={sicht}
         ereignis={ereignis}
-        beschaeftigt={beschaeftigt}
+        flug={flug}
+        beschaeftigt={beschaeftigt || flug !== null}
         schiesse={(feld) => void fuehreAus(partie.schiessen(feld))}
         knoepfe={
           <div className="flex flex-col gap-1">

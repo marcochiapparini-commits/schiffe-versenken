@@ -36,7 +36,8 @@ it('stellt von Hand auf, dreht und weist unmögliche Plätze ab', async () => {
   await expect.element(seite.getByText(/ist dran|bist dran/)).toBeVisible()
 })
 
-it('zeigt Treffer, Versenkt und den Sieg', async () => {
+// 17 Schüsse, und jede Kugel braucht ihre Flugzeit.
+it('zeigt Treffer, Versenkt und den Sieg', { timeout: 40_000 }, async () => {
   const computer = legeStandAn()
   const seite = await zeige(computerPartie())
   const felder = computer.flatMap(felderVon)

@@ -8,3 +8,5 @@ Alle Dateien in `src/features/spiel/medien` wurden am 29.12.2026 mit KI über El
 | Geräusche (`.mp3`) | ElevenLabs Sound Effects v3 |
 
 Kosten: rund 1'830 Credits, einmalig. Danach nur verkleinert, zugeschnitten und in der Lautstärke angeglichen.
+
+`schuss.mp3` ist am 31.12.2026 aus dem Explosionsgeräusch abgeleitet (tiefer, kürzer, mit Tiefton), ohne neue Credits.
