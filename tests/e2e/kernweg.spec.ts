@@ -73,8 +73,20 @@ test('Gefecht passt ohne Scrollen auf ein kleines Handy, und der Ton spielt', as
     page.getByRole('group', { name: 'Gegnerisches Meer' }),
     page.getByRole('img', { name: /^Dein Meer/ }),
     page.getByRole('button', { name: 'Spiel beenden' }),
-  ])
-    await expect(teil).toBeInViewport({ ratio: 1 })
+  ]) {
+    // Safari rundet den sichtbaren Anteil gekippter Flächen, darum zählen die Kanten selbst.
+    await expect(teil).toBeInViewport({ ratio: 0.99 })
+    const { x, y, width, height } = (await teil.boundingBox()) ?? {
+      x: -1,
+      y: 0,
+      width: 0,
+      height: 0,
+    }
+    expect(x).toBeGreaterThanOrEqual(0)
+    expect(y).toBeGreaterThanOrEqual(0)
+    expect(x + width).toBeLessThanOrEqual(375)
+    expect(y + height).toBeLessThanOrEqual(620)
+  }
   // Die Zeilennummern enden dort, wo das Meer endet.
   const kleines = page.getByRole('img', { name: /^Dein Meer/ })
   const unten = (box: { y: number; height: number } | null) => (box ? box.y + box.height : 0)
